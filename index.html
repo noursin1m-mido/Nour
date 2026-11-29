@@ -27,20 +27,24 @@ input,select{width:100%;padding:13px 14px;border:1.5px solid #F0E6DA;background:
 #itemSuggest b{color:#111!important}
 #orderSuggest div,#custSuggest div{color:#111!important;background:#fff!important}
 .car-card{border-radius:16px;padding:14px;margin-bottom:10px;border:2px solid #eee}.car-red{background:#FFF0F0;border-color:#FF6B6B}.car-yellow{background:#FFF8E1;border-color:#FFD700}.car-green{background:#F0FFF4;border-color:#7ED957}.car-expired{background:#111;color:#fff;border-color:#DC3545}
+.delivery-card{border-radius:16px;padding:14px;margin-bottom:10px;border:2px solid #eee}.del-pending{background:#FFF8E1;border-color:#FFD700}.del-ongoing{background:#E3F2FD;border-color:#0B7DFF}.del-done{background:#F0FFF4;border-color:#1FC65A}
+.driver-card{border-radius:16px;padding:14px;margin-bottom:10px;border:2px solid #eee}.driver-red{background:#FFF0F0;border-color:#FF6B6B}.driver-yellow{background:#FFF8E1;border-color:#FFD700}.driver-green{background:#F0FFF4;border-color:#7ED957}
 </style></head><body>
 <div class="offline-bar" id="offlineBar">📴 انت اوفلاين دلوقتي - متقلقش، كل اللي هتسجله محفوظ <span id="offlineCount">0 حاجة مستنية</span> وهتتبعت أول ما النت يرجع ✅</div>
 <div class="update-bar" id="updateBar" onclick="doUpdate()">🔄 فيه تحديث جديد للتطبيق - دوس هنا للتحديث ✅</div>
 <div class="toast" id="toast"></div>
 <div class="notif-overlay" id="notifOverlay"><div class="notif-popup"><h2>📢 تنبيه مهم !!</h2><p id="bigNotifText"></p><p style="font-size:14px;color:#888" id="bigNotifBy"></p><button class="btn btn-o" onclick="closeBigNotif()">✅ تمام فهمت</button></div></div>
-<div class="header"><div class="header-top"><div class="logo">🌴 نور الدين<span>طنطا • شارع الجلاء</span></div><div class="avatar" id="avatarLetter">؟</div></div><h2 id="hello">أهلا بيك 👋</h2><p id="role">🔒 مش مسجل دخول</p><span id="syncStatus" class="sync">☁️ جاري الاتصال...</span><span id="appVer" class="sync" style="background:rgba(0,0,0,.25)">نسخة v18 - سيارات 🚗</span><div id="notifBell" onclick="showTab('notif')"><span>🔔 التنبيهات</span><span><span id="notifCount">0</span> جديد <b id="notifDot">0</b></span></div></div>
+<div class="header"><div class="header-top"><div class="logo">🌴 نور الدين<span>طنطا • شارع الجلاء</span></div><div class="avatar" id="avatarLetter">؟</div></div><h2 id="hello">أهلا بيك 👋</h2><p id="role">🔒 مش مسجل دخول</p><span id="syncStatus" class="sync">☁️ جاري الاتصال...</span><span id="appVer" class="sync" style="background:rgba(0,0,0,.25)">نسخة v20 - سواقين 👤</span><div id="notifBell" onclick="showTab('notif')"><span>🔔 التنبيهات</span><span><span id="notifCount">0</span> جديد <b id="notifDot">0</b></span></div></div>
 <div class="wrap">
 <div id="page-home" class="page active">
 <div class="card" id="loginCard"><h3>🔒 دخول</h3><input id="phoneInput" placeholder="📱 01206339004" inputmode="tel" value="01206339004"><input id="pinInput" placeholder="🔑 1111" type="password" inputmode="numeric" value="1111"><button class="btn btn-o" onclick="login()">دخول ➜</button><button class="btn btn-b" onclick="quickLogin()" style="margin-top:8px">⚡ دخول سريع كمدير - ميدو</button><p style="font-size:12px;color:#888;text-align:center;line-height:1.8">ميدو 👑 مدير: 01206339004 - 1111<br>اسلام: 01020309457 - 2222<br>عبد الرحمن: 01282740645 - 3333<br>اشرف: 01228720751 - 4444<br>تامر: 01110856636 - 5555</p></div>
 <div id="homeNotifBanner"></div>
 <div id="homeCarAlert"></div>
+<div id="homeDriverAlert"></div>
+<div id="homeDeliveryAlert"></div>
 <div class="card admin-card" id="adminCard" style="display:none"><h3>👑 لوحة المدير - انت بس اللي شايفها</h3><div id="adminStats"></div><button class="btn btn-o" onclick="showTab('logs')" style="margin-top:10px">📜 افتح سجل التعديلات</button></div>
 <div class="card" id="offlineCard" style="display:none;background:#FFF3CD;border:2px solid #FFD700"><h3>📴 وضع اوفلاين</h3><p id="offlineInfo" style="font-size:14px;line-height:1.8"></p><button class="btn btn-o" onclick="trySyncNow()">🔄 حاول تبعت دلوقتي</button></div>
-<div class="quick"><div onclick="showTab('orders')"><i>🛒</i><span>طلب جديد</span></div><div onclick="showTab('stock')"><i>📦</i><span>بضاعة وصلت</span></div><div onclick="showTab('price')"><i>💰</i><span>الأسعار</span></div><div onclick="showTab('notif')"><i>🔔</i><span>تنبيهات</span></div><div onclick="showTab('tasks')"><i>📋</i><span>المهام</span></div><div onclick="showTab('chat')"><i>💬</i><span>الشات</span></div><div onclick="showTab('ai')"><i>🤖</i><span>نور AI</span></div><div onclick="showTab('cars')"><i>🚗</i><span>السيارات</span></div></div>
+<div class="quick"><div onclick="showTab('orders')"><i>🛒</i><span>طلب جديد</span></div><div onclick="showTab('stock')"><i>📦</i><span>بضاعة وصلت</span></div><div onclick="showTab('price')"><i>💰</i><span>الأسعار</span></div><div onclick="showTab('notif')"><i>🔔</i><span>تنبيهات</span></div><div onclick="showTab('tasks')"><i>📋</i><span>المهام</span></div><div onclick="showTab('deliveries')"><i>🚚</i><span>التوصيلات</span></div><div onclick="showTab('drivers')"><i>👤</i><span>السواقين</span></div><div onclick="showTab('cars')"><i>🚗</i><span>السيارات</span></div></div>
 <div class="card"><h3>📦 وارد اليوم <span class="badge" id="arrCount">0</span></h3><div id="homeArr"></div><button class="btn btn-b" onclick="showTab('stock')">+ تسجيل بضاعة وصلت ➜</button></div>
 <div class="card"><h3>🏆 النقاط</h3><div id="leader"></div></div>
 <div class="card"><h3>🛒 آخر الطلبات <span id="homeOrdLabel"></span></h3><div id="homeOrd"></div></div>
@@ -51,14 +55,25 @@ input,select{width:100%;padding:13px 14px;border:1.5px solid #F0E6DA;background:
 <div class="p-sec">عجوة</div><table class="price"><tr><th>الصنف</th><th>الماركة</th><th>الوزن</th><th>عدد العلب</th><th>السعر</th></tr><tr><td>عجوة الصائمين</td><td>الصائمين</td><td>١ كيلو</td><td>٨</td><td class="price-gold">٣٢٠ ج</td></tr><tr><td>عجوة الصائمين</td><td>الصائمين</td><td>٥٠٠ جرام</td><td>١٢</td><td class="price-gold">٢٤٠ ج</td></tr></table>
 <div style="text-align:center;color:#fff;padding:12px">طنطا - شارع الجلاء - أول شارع حلقة القطن<br><b style="color:#C5A03C;font-size:20px">٠٤٠٣٣٤٩٦٦٨</b></div></div></div>
 <div id="page-orders" class="page"><div class="card"><h3>📝 طلب جديد</h3><div style="position:relative"><input id="custName" placeholder="👤 اسم العميل" oninput="showCustSuggest()" autocomplete="off"><div id="custSuggest" class="suggest"></div></div><input id="custPhone" placeholder="📱 موبايل العميل" type="tel" inputmode="tel"><button class="btn btn-b" onclick="pickContact()" style="margin-bottom:8px">📞 اختار من جهات الاتصال</button><input id="custAddr" placeholder="📍 العنوان"><div style="position:relative"><input id="orderPick" placeholder="🛒 دوس هنا واختار الصنف" oninput="showOrderPick()" autocomplete="off"><div id="orderSuggest" class="suggest"></div></div><div id="orderItems"></div><select id="pay"><option>الدفع عند الاستلام</option><option>انستا باي</option><option>فودافون كاش</option><option>تحويل بنكي</option></select><div class="cam-row"><label class="cam-cam">📷 صور بالكاميرا<input type="file" id="orderFileCam" accept="image/*" capture="environment" onchange="previewOrderFile(this)" style="display:none"></label><label class="cam-gal">🖼️ من المعرض<input type="file" id="orderFile" accept="image/*" onchange="previewOrderFile(this)" style="display:none"></label></div><div id="orderFilePreview" style="text-align:center;margin-bottom:8px"></div><button class="btn btn-g" onclick="addOrder()">✅ تسجيل الطلب + واتساب</button></div><div class="card"><h3>🛒 <span id="ordersTitle">كل الطلبات</span> - <span id="salesT">0</span> ج</h3><div id="ordersList"></div></div></div>
+<div id="page-drivers" class="page">
+<div class="card" style="background:#111;color:#fff"><h3 style="color:#FFD700">👤 السواقين - أسماء + أرقام + رخص</h3><p style="font-size:13px;opacity:.8">هنبعتلك تنبيه قبل نهاية رخصة السواق بـ 30 / 14 / 7 يوم</p><div id="driverSummary" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div></div>
+<div class="card"><h3 id="driverFormTitle">➕ سواق جديد</h3><input id="drvName" placeholder="👤 اسم السواق - مثلا: محمد السيد"><input id="drvPhone" placeholder="📱 رقم السواق - مثلا: 01012345678" type="tel" inputmode="tel"><input id="drvLicenseNo" placeholder="🪪 رقم رخصة القيادة"><select id="drvLicenseType"><option value="خاصة">رخصة خاصة</option><option value="مهنية درجة تانية">رخصة مهنية درجة تانية</option><option value="مهنية درجة أولى">رخصة مهنية درجة أولى</option><option value="مهنية درجة تالتة">رخصة مهنية درجة تالتة</option></select><label style="font-size:13px;font-weight:900">📅 تاريخ نهاية رخصة السواق</label><input id="drvEnd" type="date"><input id="drvCar" placeholder="🚗 العربية اللي بيسوقها - مثلا: دبابة بيضا"><input id="drvNotes" placeholder="📝 ملاحظات - مثلا: بيشتغل الصبح بس"><button class="btn btn-o" id="drvSaveBtn" onclick="addDriver()">+ إضافة السواق ✅</button><button class="btn btn-light" onclick="addDefaultDrivers()" style="margin-top:8px">⚡ ضيف السواقين الأساسيين بسرعة (اسلام / عبد الرحمن / اشرف / تامر)</button></div>
+<div class="card"><h3>👤 كل السواقين - <span id="driverCount">0</span></h3><div id="driverList"></div></div>
+</div>
 <div id="page-cars" class="page">
-<div class="card" style="background:#111;color:#fff"><h3 style="color:#FFD700">🚗 سيارات المحل - تراخيص</h3><p style="font-size:13px;opacity:.8">هتتبعتلك تنبيه قبل النهاية بـ 30 / 14 / 7 / 1 يوم</p><div id="carSummary" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div></div>
-<div class="card"><h3 id="carFormTitle">➕ عربية جديدة</h3><input id="carName" placeholder="🚗 اسم العربية - مثلا: دبابة بيضا"><input id="carPlate" placeholder="🔢 رقم اللوحة - مثلا: ق ن ا 1234"><input id="carModel" placeholder="🏭 الموديل / النوع - مثلا: شيفروليه دبابة 2020"><input id="carDriver" placeholder="👤 اسم السواق"><input id="carChassis" placeholder="🔩 رقم الشاسيه (اختياري)"><label style="font-size:13px;font-weight:900">📅 تاريخ بداية الترخيص</label><input id="carStart" type="date"><label style="font-size:13px;font-weight:900">📅 تاريخ نهاية الترخيص</label><input id="carEnd" type="date"><input id="carNotes" placeholder="📝 ملاحظات - مثلا: مرور طنطا"><button class="btn btn-o" id="carSaveBtn" onclick="addCar()">+ إضافة العربية ✅</button></div>
+<div class="card" style="background:#111;color:#fff"><h3 style="color:#FFD700">🚗 سيارات المحل - تراخيص + مكانها فين</h3><p style="font-size:13px;opacity:.8">السواق يدوس شير موقعي وانت تشوفه فين</p><div id="carSummary" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div></div>
+<div class="card" style="background:#E3F2FD;border:2px solid #0B7DFF"><h3>📍 انا فين دلوقتي؟ - للسواق</h3><p style="font-size:13px;line-height:1.8">لو انت السواق، اختار عربيتك ودوس شير، وميدو هيشوف مكانك في التطبيق</p><select id="myCarSelect"></select><button class="btn btn-b" onclick="shareMyLocation()">📍 شير موقعي دلوقتي</button><button class="btn btn-light" onclick="refreshLocation()" style="margin-top:8px">🔄 حدث كل المواقع</button><p id="myLocStatus" style="font-size:13px;text-align:center;color:#666"></p></div>
+<div class="card"><h3 id="carFormTitle">➕ عربية جديدة</h3><input id="carName" placeholder="🚗 اسم العربية - مثلا: دبابة بيضا"><input id="carPlate" placeholder="🔢 رقم اللوحة - مثلا: ق ن ا 1234"><input id="carModel" placeholder="🏭 الموديل / النوع - مثلا: شيفروليه دبابة 2020"><select id="carDriverSelect"><option value="">👤 اختار السواق من قايمة السواقين</option></select><input id="carChassis" placeholder="🔩 رقم الشاسيه (اختياري)"><label style="font-size:13px;font-weight:900">📅 تاريخ بداية الترخيص</label><input id="carStart" type="date"><label style="font-size:13px;font-weight:900">📅 تاريخ نهاية الترخيص</label><input id="carEnd" type="date"><input id="carNotes" placeholder="📝 ملاحظات - مثلا: مرور طنطا"><button class="btn btn-o" id="carSaveBtn" onclick="addCar()">+ إضافة العربية ✅</button></div>
 <div class="card"><h3>🚗 كل العربيات - <span id="carCount">0</span></h3><div id="carList"></div></div>
 </div>
-<div id="page-items" class="page"><div class="card"><h3>🏷️ الأصناف - <span id="itemsCount">0</span> صنف</h3><input id="newName" placeholder="اسم الصنف"><input id="newPrice" placeholder="السعر" type="number" value="0"><button class="btn btn-o" id="saveBtn" onclick="addItem()">+ إضافة الصنف ✅</button><button class="btn btn-b" onclick="fixItems()" style="margin-top:8px">🔧 رجع الأصناف الأصلية - لو اختفت</button><div id="itemsList" style="margin-top:12px"></div></div><div class="card"><h3>👥 أرقام واتساب الموظفين - <span id="staffCount">0</span></h3><input id="newStaff" placeholder="رقم الواتساب: 2012xxxxxxxx"><button class="btn btn-b" onclick="addStaff()">+ إضافة موظف ✅</button><button class="btn btn-g" onclick="fixStaff()" style="margin-top:8px">🔧 اظبط أرقام الموظفين - 5 موظفين</button><div id="staffList" style="margin-top:12px"></div></div><div class="card" id="adminUpdateCard" style="display:none"><h3>🚀 تحديث التطبيق لكل الموظفين</h3><p style="font-size:13px;color:#666">لما ترفع نسخة جديدة على Netlify، زود الرقم هنا ودوس نشر، كل الموظفين هيجيلهم بار التحديث</p><input id="newVerInput" placeholder="مثلا: 19" type="number"><button class="btn btn-o" onclick="publishUpdate()">🚀 انشر تحديث جديد للكل</button></div></div>
+<div id="page-deliveries" class="page">
+<div class="card" style="background:#111;color:#fff"><h3 style="color:#FFD700">🚚 جدول التوصيلات - مين رايح فين؟</h3><div id="deliverySummary" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div></div>
+<div class="card"><h3>➕ توصيلة جديدة</h3><input id="delCust" placeholder="👤 اسم العميل"><input id="delAddr" placeholder="📍 العنوان - مثلا: طنطا - شارع البحر"><input id="delPhone" placeholder="📱 موبايل العميل" type="tel"><input id="delItems" placeholder="🛒 البضاعة - مثلا: 10 كرتونة رودس"><select id="delCar"><option value="">🚗 اختار العربية</option></select><select id="delDriver"><option value="">👤 اختار السواق من قايمة السواقين</option></select><input id="delNotes" placeholder="📝 ملاحظات - مثلا: العميل مستعجل"><button class="btn btn-o" onclick="addDelivery()">+ إضافة التوصيلة ✅</button><p id="delWarn" style="font-size:13px;color:#DC3545;font-weight:900;text-align:center"></p></div>
+<div class="card"><h3>🚚 التوصيلات النهاردة - <span id="delCount">0</span></h3><button class="btn btn-light" onclick="clearDoneDeliveries()" style="margin-bottom:10px">🧹 امسح اللي اتوصلت</button><div id="delList"></div></div>
+</div>
+<div id="page-items" class="page"><div class="card"><h3>🏷️ الأصناف - <span id="itemsCount">0</span> صنف</h3><input id="newName" placeholder="اسم الصنف"><input id="newPrice" placeholder="السعر" type="number" value="0"><button class="btn btn-o" id="saveBtn" onclick="addItem()">+ إضافة الصنف ✅</button><button class="btn btn-b" onclick="fixItems()" style="margin-top:8px">🔧 رجع الأصناف الأصلية - لو اختفت</button><div id="itemsList" style="margin-top:12px"></div></div><div class="card"><h3>👥 أرقام واتساب الموظفين - <span id="staffCount">0</span></h3><input id="newStaff" placeholder="رقم الواتساب: 2012xxxxxxxx"><button class="btn btn-b" onclick="addStaff()">+ إضافة موظف ✅</button><button class="btn btn-g" onclick="fixStaff()" style="margin-top:8px">🔧 اظبط أرقام الموظفين - 5 موظفين</button><div id="staffList" style="margin-top:12px"></div></div><div class="card" id="adminUpdateCard" style="display:none"><h3>🚀 تحديث التطبيق لكل الموظفين</h3><p style="font-size:13px;color:#666">لما ترفع نسخة جديدة على Netlify، زود الرقم هنا ودوس نشر، كل الموظفين هيجيلهم بار التحديث</p><input id="newVerInput" placeholder="مثلا: 21" type="number"><button class="btn btn-o" onclick="publishUpdate()">🚀 انشر تحديث جديد للكل</button></div></div>
 <div id="page-tasks" class="page"><div class="card" id="addCard" style="display:none"><h3>➕ مهمة جديدة</h3><input id="taskText" placeholder="اكتب المهمة"><select id="emp"><option value="الكل">📢 الكل</option><option>اسلام</option><option>عبد الرحمن</option><option>اشرف</option><option>تامر</option></select><button class="btn btn-g" onclick="addTask()">+ إضافة</button></div><div class="card"><h3>📋 <span id="tasksTitle">المهام</span></h3><div id="list"></div></div></div>
-<div id="page-ai" class="page"><div class="card" style="background:#7C3AED;color:#fff"><h3>🤖 نور</h3><p>اسألني: ايه اللي وصل النهاردة؟</p></div><div class="card"><button class="btn btn-light" onclick="askQ('ايه اللي وصل النهاردة؟')" style="margin-bottom:6px">📦 ايه اللي وصل النهاردة؟</button><button class="btn btn-light" onclick="askQ('مبيعات اليوم كام؟')" style="margin-bottom:6px">💰 مبيعات اليوم كام؟</button><button class="btn btn-light" onclick="askQ('اسعار البلح كام؟')" style="margin-bottom:6px">🌴 اسعار البلح كام؟</button><button class="btn btn-light" onclick="askQ('ترخيص العربيات فاضل عليه كام؟')" style="margin-bottom:6px">🚗 ترخيص العربيات فاضل عليه كام؟</button><div id="aiBox"></div><div class="chat"><input id="aiInput" placeholder="اسأل نور..."><button class="btn btn-o" style="width:60px" onclick="sendAI()">➤</button></div></div></div>
+<div id="page-ai" class="page"><div class="card" style="background:#7C3AED;color:#fff"><h3>🤖 نور</h3><p>اسألني: ايه اللي وصل النهاردة؟</p></div><div class="card"><button class="btn btn-light" onclick="askQ('ايه اللي وصل النهاردة؟')" style="margin-bottom:6px">📦 ايه اللي وصل النهاردة؟</button><button class="btn btn-light" onclick="askQ('مبيعات اليوم كام؟')" style="margin-bottom:6px">💰 مبيعات اليوم كام؟</button><button class="btn btn-light" onclick="askQ('اسعار البلح كام؟')" style="margin-bottom:6px">🌴 اسعار البلح كام؟</button><button class="btn btn-light" onclick="askQ('العربيات فين دلوقتي؟')" style="margin-bottom:6px">📍 العربيات فين دلوقتي؟</button><button class="btn btn-light" onclick="askQ('مين السواقين؟')" style="margin-bottom:6px">👤 مين السواقين؟</button><button class="btn btn-light" onclick="askQ('ايه التوصيلات النهاردة؟')" style="margin-bottom:6px">🚚 ايه التوصيلات النهاردة؟</button><div id="aiBox"></div><div class="chat"><input id="aiInput" placeholder="اسأل نور..."><button class="btn btn-o" style="width:60px" onclick="sendAI()">➤</button></div></div></div>
 <div id="page-chat" class="page"><div class="card"><h3>💬 شات المحل</h3><div id="chatBox"></div><div class="chat"><input id="chatInput" placeholder="اكتب رسالة..."><button class="btn btn-o" style="width:60px" onclick="sendChat()">➤</button></div></div></div>
 <div id="page-stock" class="page"><div class="card" style="background:#00C853;color:#fff"><h3>📦 بضاعة وصلت - هيتبعت تنبيه للكل + صوت 🔊</h3><div style="position:relative"><input id="arrName" placeholder="📦 اكتب اسم الصنف هنا" style="background:#fff;color:#111" oninput="showItemList()" autocomplete="off"><div id="itemSuggest" class="suggest"></div></div><input id="arrQty" placeholder="🔢 الكمية" style="background:#fff;color:#111"><input id="arrSupplier" placeholder="🏭 المورد" style="background:#fff;color:#111"><input id="arrPrice" placeholder="💰 سعر الجملة - مدير بس 👑" style="background:#fff;color:#111" inputmode="numeric"><div class="cam-row"><label class="cam-cam" style="background:#fff;color:#00A344">📷 صور بالكاميرا<input type="file" id="arrFileCam" accept="image/*" capture="environment" onchange="previewArrFile(this)" style="display:none"></label><label class="cam-gal" style="background:#fff;color:#FF6B00;border:2px dashed #FF6B00">🖼️ من المعرض<input type="file" id="arrFile" accept="image/*" onchange="previewArrFile(this)" style="display:none"></label></div><div id="arrFilePreview" style="text-align:center;margin-bottom:8px"></div><label class="switch" style="background:#fff;color:#111"><input type="checkbox" id="sendArrWA" checked> <span>📲 ابعت للموظفين على الواتساب؟</span></label><label class="switch" style="background:#fff;color:#111"><input type="checkbox" id="soundOn" checked> <span>🔊 شغل صوت "بضاعة وصلت"؟</span></label><button class="btn" style="background:#fff;color:#00A344" onclick="addArr()">✅ تسجيل وصول + تنبيه للكل</button><button class="btn" style="background:#FFD700;color:#111;margin-top:8px" onclick="testSound()">🔊 جرب الصوت دلوقتي</button><div id="waLinks" style="margin-top:10px"></div></div><div class="card"><h3>📦 وارد اليوم</h3><div id="arrList"></div></div></div>
 <div id="page-team" class="page"><div class="card"><h3>👥 الفريق</h3><div id="teamList"></div></div><div class="card"><h3>⏰ حضور</h3><div id="attTeam"></div><button class="btn btn-b" onclick="checkIn()">📍 أنا وصلت</button></div></div>
@@ -68,186 +83,193 @@ input,select{width:100%;padding:13px 14px;border:1.5px solid #F0E6DA;background:
 </div>
 <div class="bottom" id="nav"><div onclick="showTab('home')" class="active"><i>🏠</i>الرئيسية</div><div onclick="showTab('orders')"><i>🛒</i>الطلبات</div><div onclick="showTab('stock')"><i>📦</i>المخزون</div><div onclick="showTab('notif')"><i>🔔</i>تنبيهات</div><div onclick="showTab('team')"><i>👥</i>الفريق</div><div onclick="showTab('account')"><i>👤</i>حسابي</div></div>
 <script>
-// ===== نظام الاوفلاين - v17 =====
 var isOnlineNow = navigator.onLine;
 var offlineQueue = load("nour_offline_queue", []);
-function updateOfflineUI(){
-  var bar=document.getElementById("offlineBar");
-  var card=document.getElementById("offlineCard");
-  var info=document.getElementById("offlineInfo");
-  var cnt=document.getElementById("offlineCount");
-  var syncEl=document.getElementById("syncStatus");
-  if(!navigator.onLine){
-    if(bar)bar.style.display="block";
-    if(card)card.style.display="block";
-    if(cnt)cnt.innerText=offlineQueue.length+" حاجة مستنية";
-    if(info)info.innerHTML="انت دلوقتي من غير نت 📴<br>• كل اللي هتسجله محفوظ على موبايلك<br>• عندك <b>"+offlineQueue.length+" حاجة</b> مستنية تتبعت<br>• أول ما النت يرجع هتتبعت لوحدها للكل ✅";
-    if(syncEl)syncEl.innerText="📴 اوفلاين - محفوظ على الموبايل ✅";
-  } else {
-    if(bar)bar.style.display="none";
-    if(card)card.style.display=offlineQueue.length>0?"block":"none";
-    if(info && offlineQueue.length>0)info.innerHTML="النت رجع ✅<br>عندك <b>"+offlineQueue.length+" حاجة</b> لسه متبعتتش، دوس ابعت دلوقتي";
-    if(syncEl && offlineQueue.length===0)syncEl.innerText="☁️ متصل ✅";
-  }
-}
-function addToQueue(type, data){
-  offlineQueue.push({type:type, data:data, time:Date.now(), by:me});
-  try{localStorage.setItem("nour_offline_queue", JSON.stringify(offlineQueue));}catch(e){}
-  updateOfflineUI();
-}
-function trySyncNow(){
-  if(!navigator.onLine){ toast("لسه مفيش نت 📴 - الحاجة محفوظة"); return; }
-  if(offlineQueue.length===0){ toast("مفيش حاجة مستنية ✅"); return; }
-  toast("🔄 ببعت "+offlineQueue.length+" حاجة...");
-  syncFirebase();
-  var pendingNotifs = offlineQueue.filter(function(q){return q.type==="arr" || q.type==="notif"});
-  if(pendingNotifs.length>0){
-    pendingNotifs.forEach(function(q){
-      if(q.type==="arr") notifs.unshift({text:"📦 بضاعة وصلت: "+q.data.name+" - الكمية: "+q.data.qty+" - سجلها: "+q.data.by, by:q.data.by, time:Date.now()});
-    });
-    syncNotifs();
-  }
-  offlineQueue=[];
-  try{localStorage.setItem("nour_offline_queue", JSON.stringify(offlineQueue));}catch(e){}
-  updateOfflineUI();
-  toast("✅ اتبعت كل اللي كان مستني للكل");
-}
+function updateOfflineUI(){ var bar=document.getElementById("offlineBar"); var card=document.getElementById("offlineCard"); var info=document.getElementById("offlineInfo"); var cnt=document.getElementById("offlineCount"); var syncEl=document.getElementById("syncStatus"); if(!navigator.onLine){ if(bar)bar.style.display="block"; if(card)card.style.display="block"; if(cnt)cnt.innerText=offlineQueue.length+" حاجة مستنية"; if(info)info.innerHTML="انت دلوقتي من غير نت 📴<br>• كل اللي هتسجله محفوظ على موبايلك<br>• عندك <b>"+offlineQueue.length+" حاجة</b> مستنية تتبعت<br>• أول ما النت يرجع هتتبعت لوحدها للكل ✅"; if(syncEl)syncEl.innerText="📴 اوفلاين - محفوظ على الموبايل ✅"; } else { if(bar)bar.style.display="none"; if(card)card.style.display=offlineQueue.length>0?"block":"none"; if(info && offlineQueue.length>0)info.innerHTML="النت رجع ✅<br>عندك <b>"+offlineQueue.length+" حاجة</b> لسه متبعتتش، دوس ابعت دلوقتي"; if(syncEl && offlineQueue.length===0)syncEl.innerText="☁️ متصل ✅"; } }
+function addToQueue(type, data){ offlineQueue.push({type:type, data:data, time:Date.now(), by:me}); try{localStorage.setItem("nour_offline_queue", JSON.stringify(offlineQueue));}catch(e){} updateOfflineUI(); }
+function trySyncNow(){ if(!navigator.onLine){ toast("لسه مفيش نت 📴 - الحاجة محفوظة"); return; } if(offlineQueue.length===0){ toast("مفيش حاجة مستنية ✅"); return; } toast("🔄 ببعت "+offlineQueue.length+" حاجة..."); syncFirebase(); var pendingNotifs = offlineQueue.filter(function(q){return q.type==="arr" || q.type==="notif"}); if(pendingNotifs.length>0){ pendingNotifs.forEach(function(q){ if(q.type==="arr") notifs.unshift({text:"📦 بضاعة وصلت: "+q.data.name+" - الكمية: "+q.data.qty+" - سجلها: "+q.data.by, by:q.data.by, time:Date.now()}); }); syncNotifs(); } offlineQueue=[]; try{localStorage.setItem("nour_offline_queue", JSON.stringify(offlineQueue));}catch(e){} updateOfflineUI(); toast("✅ اتبعت كل اللي كان مستني للكل"); }
 window.addEventListener("online", function(){ isOnlineNow=true; toast("✅ النت رجع - ببعت اللي كان مستني..."); setTimeout(trySyncNow, 800); updateOfflineUI(); });
 window.addEventListener("offline", function(){ isOnlineNow=false; toast("📴 النت قطع - متقلقش، هسجل اوفلاين"); updateOfflineUI(); });
-if('serviceWorker' in navigator){ try{ var swCode = "self.addEventListener('install',function(e){e.waitUntil(caches.open('nour-v18').then(function(c){return c.addAll(['/'])}))});self.addEventListener('fetch',function(e){e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request).catch(function(){return caches.match('/')})}))});"; var blob = new Blob([swCode], {type:'text/javascript'}); var swUrl = URL.createObjectURL(blob); navigator.serviceWorker.register(swUrl).catch(function(){}); }catch(e){} }
+if('serviceWorker' in navigator){ try{ var swCode = "self.addEventListener('install',function(e){e.waitUntil(caches.open('nour-v20').then(function(c){return c.addAll(['/'])}))});self.addEventListener('fetch',function(e){e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request).catch(function(){return caches.match('/')})}))});"; var blob = new Blob([swCode], {type:'text/javascript'}); var swUrl = URL.createObjectURL(blob); navigator.serviceWorker.register(swUrl).catch(function(){}); }catch(e){} }
 
-// ===== السيارات - جديد v18 =====
-var cars = load("nour_cars", []);
-var carEditIndex = -1;
-function daysLeft(endDate){
-  if(!endDate) return 9999;
-  var today = new Date(); today.setHours(0,0,0,0);
-  var end = new Date(endDate); end.setHours(0,0,0,0);
-  return Math.ceil((end - today) / (1000*60*60*24));
+// ===== السواقين - جديد v20 =====
+var drivers = load("nour_drivers", []);
+var driverEditIndex = -1;
+function getDriverByName(name){ return drivers.find(function(d){return d.name===name}); }
+function driverLicenseStatus(end){
+  if(!end) return {label:"⚪ مفيش تاريخ رخصة", cls:"driver-green"};
+  var d = daysLeft(end);
+  if(d<0) return {label:"⛔ رخصته منتهية من "+Math.abs(d)+" يوم", cls:"driver-red"};
+  if(d===0) return {label:"⛔ رخصته بتخلص النهاردة!", cls:"driver-red"};
+  if(d<=7) return {label:"🔴 رخصته فاضل عليها "+d+" يوم بس!", cls:"driver-red"};
+  if(d<=30) return {label:"🟡 رخصته فاضل عليها "+d+" يوم", cls:"driver-yellow"};
+  return {label:"🟢 رخصته فاضل عليها "+d+" يوم", cls:"driver-green"};
 }
-function carStatus(days){
-  if(days < 0) return {label:"⛔ انتهى الترخيص من "+Math.abs(days)+" يوم", cls:"car-expired", color:"#fff"};
-  if(days === 0) return {label:"⛔ الترخيص بيخلص النهاردة!", cls:"car-expired", color:"#fff"};
-  if(days <= 7) return {label:"🔴 فاضل "+days+" يوم بس - الحق جدد!", cls:"car-red", color:"#111"};
-  if(days <= 14) return {label:"🟠 فاضل "+days+" يوم - قرب يخلص", cls:"car-red", color:"#111"};
-  if(days <= 30) return {label:"🟡 فاضل "+days+" يوم - جهز ورقك", cls:"car-yellow", color:"#111"};
-  return {label:"🟢 فاضل "+days+" يوم", cls:"car-green", color:"#111"};
-}
-function checkCarAlerts(){
-  var sent = load("nour_car_alerts", {});
-  var todayStr = new Date().toISOString().slice(0,10);
-  cars.forEach(function(car, idx){
-    var d = daysLeft(car.end);
-    var needAlert = (d===30||d===14||d===7||d===1||d===0||d<0);
-    if(!needAlert) return;
-    var key = idx+"_"+d+"_"+todayStr;
-    if(sent[key]) return;
-    var msg = "🚗 تنبيه ترخيص: "+car.name+" ("+car.plate+") - "+carStatus(d).label+" - نهاية الترخيص: "+car.end;
-    // متبعتش تنبيه مكرر لنفس اليوم ونفس العربية
-    var exists = notifs.some(function(n){return n.text===msg});
-    if(!exists){
-      notifs.unshift({text:msg, by:"نظام السيارات", time:Date.now()});
-      try{localStorage.setItem("nour_notifs", JSON.stringify(notifs));}catch(e){}
-      if(navigator.onLine) syncNotifs();
-    }
-    sent[key]=true;
+function isDriverBusy(name){ return deliveries.some(function(d){return d.driver===name && d.status!=="done"}); }
+function addDefaultDrivers(){
+  var defaults=[
+    {name:"اسلام", phone:"01020309457", licenseNo:"", licenseType:"مهنية درجة تانية", end:"", car:"", notes:"سواق أساسي"},
+    {name:"عبد الرحمن", phone:"01282740645", licenseNo:"", licenseType:"مهنية درجة تانية", end:"", car:"", notes:"سواق أساسي"},
+    {name:"اشرف", phone:"01228720751", licenseNo:"", licenseType:"مهنية درجة تانية", end:"", car:"", notes:"سواق أساسي"},
+    {name:"تامر", phone:"01110856636", licenseNo:"", licenseType:"مهنية درجة تانية", end:"", car:"", notes:"سواق أساسي"}
+  ];
+  var added=0;
+  defaults.forEach(function(def){
+    if(!drivers.some(function(d){return d.name===def.name})){ drivers.push(def); added++; }
   });
-  try{localStorage.setItem("nour_car_alerts", JSON.stringify(sent));}catch(e){}
-}
-function addCar(){
-  if(!me){toast("سجل دخولك");return}
-  var name=document.getElementById("carName").value.trim();
-  var plate=document.getElementById("carPlate").value.trim();
-  var model=document.getElementById("carModel").value.trim();
-  var driver=document.getElementById("carDriver").value.trim();
-  var chassis=document.getElementById("carChassis").value.trim();
-  var start=document.getElementById("carStart").value;
-  var end=document.getElementById("carEnd").value;
-  var notes=document.getElementById("carNotes").value.trim();
-  if(!name||!plate||!end){toast("اكتب اسم العربية + رقم اللوحة + تاريخ نهاية الترخيص");return}
-  var car={name:name, plate:plate, model:model, driver:driver, chassis:chassis, start:start, end:end, notes:notes, by:me};
-  if(carEditIndex>=0){
-    cars[carEditIndex]=car;
-    addLog("✏️ تعديل عربية", name+" - "+plate+" - نهاية: "+end);
-    carEditIndex=-1;
-    document.getElementById("carFormTitle").innerText="➕ عربية جديدة";
-    document.getElementById("carSaveBtn").innerText="+ إضافة العربية ✅";
-    toast("✅ اتعدلت");
-  } else {
-    cars.unshift(car);
-    addLog("🚗 إضافة عربية", name+" - "+plate+" - نهاية: "+end);
-    toast("✅ العربية اتضافت - هنبعتلك تنبيه قبل النهاية");
-  }
-  saveCars();
-  document.getElementById("carName").value=""; document.getElementById("carPlate").value=""; document.getElementById("carModel").value=""; document.getElementById("carDriver").value=""; document.getElementById("carChassis").value=""; document.getElementById("carStart").value=""; document.getElementById("carEnd").value=""; document.getElementById("carNotes").value="";
-  checkCarAlerts();
+  saveDrivers();
+  addLog("👤 إضافة سواقين", "ضيف "+added+" سواق أساسي");
+  toast(added>0 ? "✅ ضفت "+added+" سواق - كمل بيانات رخصهم" : "السواقين موجودين أصلاً");
   render();
 }
-function saveCars(){
-  try{localStorage.setItem("nour_cars", JSON.stringify(cars));}catch(e){}
-  if(navigator.onLine) syncFirebase();
-  else addToQueue("car", {at:Date.now()});
-}
-function editCar(i){
-  carEditIndex=i;
-  var c=cars[i];
-  document.getElementById("carName").value=c.name;
-  document.getElementById("carPlate").value=c.plate;
-  document.getElementById("carModel").value=c.model||"";
-  document.getElementById("carDriver").value=c.driver||"";
-  document.getElementById("carChassis").value=c.chassis||"";
-  document.getElementById("carStart").value=c.start||"";
-  document.getElementById("carEnd").value=c.end||"";
-  document.getElementById("carNotes").value=c.notes||"";
-  document.getElementById("carFormTitle").innerText="✏️ تعديل: "+c.name;
-  document.getElementById("carSaveBtn").innerText="💾 حفظ التعديل ✅";
-  showTab("cars");
-  window.scrollTo(0,0);
-}
-function deleteCar(i){
-  if(!isAdmin() && me!=="ميدو") { toast("المدير بس"); return; }
-  if(confirm("متأكد تمسح "+cars[i].name+" ؟")){
-    addLog("🗑️ حذف عربية", cars[i].name+" - "+cars[i].plate);
-    cars.splice(i,1); saveCars(); render();
+function addDriver(){
+  if(!me){toast("سجل دخولك");return}
+  var name=document.getElementById("drvName").value.trim();
+  var phone=document.getElementById("drvPhone").value.trim();
+  var licenseNo=document.getElementById("drvLicenseNo").value.trim();
+  var licenseType=document.getElementById("drvLicenseType").value;
+  var end=document.getElementById("drvEnd").value;
+  var car=document.getElementById("drvCar").value.trim();
+  var notes=document.getElementById("drvNotes").value.trim();
+  if(!name||!phone){toast("اكتب اسم السواق + رقمه");return}
+  var drv={name:name, phone:phone, licenseNo:licenseNo, licenseType:licenseType, end:end, car:car, notes:notes, by:me};
+  if(driverEditIndex>=0){
+    drivers[driverEditIndex]=drv;
+    addLog("✏️ تعديل سواق", name+" - "+phone);
+    driverEditIndex=-1;
+    document.getElementById("driverFormTitle").innerText="➕ سواق جديد";
+    document.getElementById("drvSaveBtn").innerText="+ إضافة السواق ✅";
+    toast("✅ اتعدل");
+  } else {
+    if(drivers.some(function(d){return d.name===name})){toast("السواق ده موجود أصلاً - عدله من تحت");return}
+    drivers.unshift(drv);
+    addLog("👤 إضافة سواق", name+" - "+phone+" - رخصة تنتهي: "+(end||"-"));
+    toast("✅ السواق اتضاف");
   }
+  saveDrivers();
+  document.getElementById("drvName").value=""; document.getElementById("drvPhone").value=""; document.getElementById("drvLicenseNo").value=""; document.getElementById("drvEnd").value=""; document.getElementById("drvCar").value=""; document.getElementById("drvNotes").value="";
+  checkDriverAlerts();
+  render();
 }
-function renewCar(i){
-  var c=cars[i];
-  var newEnd = prompt("اكتب تاريخ نهاية الترخيص الجديد (مثال: 2027-12-01)", c.end);
+function saveDrivers(){ try{localStorage.setItem("nour_drivers", JSON.stringify(drivers));}catch(e){} if(navigator.onLine) syncFirebase(); else addToQueue("driver", {at:Date.now()}); }
+function editDriver(i){
+  driverEditIndex=i; var d=drivers[i];
+  document.getElementById("drvName").value=d.name;
+  document.getElementById("drvPhone").value=d.phone||"";
+  document.getElementById("drvLicenseNo").value=d.licenseNo||"";
+  document.getElementById("drvLicenseType").value=d.licenseType||"خاصة";
+  document.getElementById("drvEnd").value=d.end||"";
+  document.getElementById("drvCar").value=d.car||"";
+  document.getElementById("drvNotes").value=d.notes||"";
+  document.getElementById("driverFormTitle").innerText="✏️ تعديل: "+d.name;
+  document.getElementById("drvSaveBtn").innerText="💾 حفظ التعديل ✅";
+  showTab("drivers"); window.scrollTo(0,0);
+}
+function deleteDriver(i){
+  if(!isAdmin()){toast("المدير بس");return}
+  if(confirm("متأكد تمسح السواق "+drivers[i].name+" ؟")){ addLog("🗑️ حذف سواق", drivers[i].name); drivers.splice(i,1); saveDrivers(); render(); }
+}
+function renewDriverLicense(i){
+  var d=drivers[i];
+  var newEnd=prompt("اكتب تاريخ نهاية رخصة "+d.name+" الجديد (مثال: 2027-12-01)", d.end||"");
   if(!newEnd) return;
-  cars[i].end=newEnd;
-  addLog("🔄 تجديد ترخيص", c.name+" - الجديد: "+newEnd);
-  saveCars(); checkCarAlerts(); render(); toast("✅ اتجدد لـ "+newEnd);
+  drivers[i].end=newEnd;
+  addLog("🔄 تجديد رخصة سواق", d.name+" - الجديد: "+newEnd);
+  saveDrivers(); checkDriverAlerts(); render(); toast("✅ اتجددت لـ "+newEnd);
 }
-function shareCarWA(i){
-  var c=cars[i]; var d=daysLeft(c.end);
-  var msg="🚗 ترخيص عربية - نور الدين%0Aالعربية: "+c.name+"%0Aاللوحة: "+c.plate+"%0Aالسواق: "+(c.driver||"-")+"%0Aنهاية الترخيص: "+c.end+"%0Aالمتبقي: "+d+" يوم%0A"+carStatus(d).label;
-  window.open("https://wa.me/201206339004?text="+msg,"_blank");
+function callDriver(i){
+  var d=drivers[i];
+  var num=d.phone.replace(/^0/,"20");
+  window.open("https://wa.me/"+num+"?text="+encodeURIComponent("أهلا يا "+d.name+" - نور الدين"), "_blank");
 }
-function renderCars(){
-  var list=document.getElementById("carList");
-  var cnt=document.getElementById("carCount");
-  var homeAlert=document.getElementById("homeCarAlert");
-  var summary=document.getElementById("carSummary");
-  if(cnt) cnt.innerText=cars.length;
+function checkDriverAlerts(){
+  var sent=load("nour_driver_alerts", {});
+  var todayStr=new Date().toISOString().slice(0,10);
+  drivers.forEach(function(drv, idx){
+    if(!drv.end) return;
+    var days=daysLeft(drv.end);
+    var need=(days===30||days===14||days===7||days===1||days===0||days<0);
+    if(!need) return;
+    var key=idx+"_"+days+"_"+todayStr;
+    if(sent[key]) return;
+    var msg="🪪 تنبيه رخصة سواق: "+drv.name+" ("+drv.phone+") - "+driverLicenseStatus(drv.end).label+" - تنتهي: "+drv.end;
+    var exists=notifs.some(function(n){return n.text===msg});
+    if(!exists){ notifs.unshift({text:msg, by:"نظام السواقين", time:Date.now()}); try{localStorage.setItem("nour_notifs", JSON.stringify(notifs));}catch(e){} if(navigator.onLine) syncNotifs(); }
+    sent[key]=true;
+  });
+  try{localStorage.setItem("nour_driver_alerts", JSON.stringify(sent));}catch(e){}
+}
+function renderDrivers(){
+  var list=document.getElementById("driverList");
+  var cnt=document.getElementById("driverCount");
+  var summary=document.getElementById("driverSummary");
+  var homeAlert=document.getElementById("homeDriverAlert");
+  // تحديث قوايم السواقين في كل حتة
+  var carSel=document.getElementById("carDriverSelect");
+  if(carSel){
+    carSel.innerHTML="<option value=''>👤 اختار السواق من قايمة السواقين</option>" + drivers.map(function(d){
+      var st=driverLicenseStatus(d.end);
+      var busy=isDriverBusy(d.name);
+      return "<option value='"+d.name+"'>"+(d.end && daysLeft(d.end)<0 ? "⛔ رخصته منتهية - " : d.end && daysLeft(d.end)<=30 ? "⚠️ رخصته قربت - " : "")+(busy?"🔴 مشغول - ":"🟢 فاضي - ")+d.name+" - "+(d.phone||"")+"</option>";
+    }).join("") + "<option value='ميدو'>👑 ميدو</option>";
+  }
+  var delSel=document.getElementById("delDriver");
+  if(delSel){
+    delSel.innerHTML="<option value=''>👤 اختار السواق من قايمة السواقين</option>" + drivers.map(function(d){
+      var busy=isDriverBusy(d.name);
+      var warn = d.end && daysLeft(d.end)<0 ? "⛔ رخصته منتهية - " : d.end && daysLeft(d.end)<=30 ? "⚠️ رخصته قربت - " : "";
+      return "<option value='"+d.name+"'>"+warn+(busy?"🔴 مشغول في توصيلة - ":"🟢 فاضي - ")+d.name+"</option>";
+    }).join("");
+  }
+  if(cnt) cnt.innerText=drivers.length;
   if(!list) return;
-  if(!cars.length){ list.innerHTML="<p style='text-align:center;color:#999'>لسه مفيش عربيات - ضيف أول عربية فوق 👆</p>"; if(homeAlert) homeAlert.innerHTML=""; if(summary) summary.innerHTML=""; return; }
-  // ترتيب: اللي هيخلص الأول يطلع فوق
-  var sorted = cars.slice().sort(function(a,b){return daysLeft(a.end)-daysLeft(b.end)});
-  list.innerHTML = sorted.map(function(c){
-    var origIdx = cars.indexOf(c);
-    var d = daysLeft(c.end);
-    var st = carStatus(d);
-    return "<div class='car-card "+st.cls+"'><div style='display:flex;justify-content:space-between'><b style='font-size:18px'>🚗 "+c.name+"</b><span style='background:#111;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px'>"+c.plate+"</span></div><div style='margin-top:8px;line-height:1.9;font-size:14px'>"+(c.model?"🏭 "+c.model+"<br>":"")+(c.driver?"👤 السواق: "+c.driver+"<br>":"")+(c.chassis?"🔩 شاسيه: "+c.chassis+"<br>":"")+"📅 من: "+(c.start||"-")+" - إلى: <b>"+c.end+"</b><br><b style='font-size:16px'>"+st.label+"</b>"+(c.notes?"<br>📝 "+c.notes:"")+"</div><div style='display:flex;gap:6px;margin-top:10px;flex-wrap:wrap'><button class='smallBtn' style='background:#1FC65A' onclick='renewCar("+origIdx+")'>🔄 جدد الترخيص</button><button class='smallBtn edit' onclick='editCar("+origIdx+")'>تعديل</button><button class='smallBtn' style='background:#25D366' onclick='shareCarWA("+origIdx+")'>📲 واتساب</button><button class='smallBtn del' onclick='deleteCar("+origIdx+")'>حذف</button></div></div>";
+  if(!drivers.length){ list.innerHTML="<p style='text-align:center;color:#999'>لسه مفيش سواقين - ضيف أول سواق فوق 👆<br>أو دوس ⚡ ضيف السواقين الأساسيين بسرعة</p>"; if(summary) summary.innerHTML=""; if(homeAlert) homeAlert.innerHTML=""; return; }
+  var sorted=drivers.slice().sort(function(a,b){ var da=a.end?daysLeft(a.end):9999; var db=b.end?daysLeft(b.end):9999; return da-db; });
+  list.innerHTML=sorted.map(function(d){
+    var orig=drivers.indexOf(d);
+    var st=driverLicenseStatus(d.end);
+    var busy=isDriverBusy(d.name);
+    var busyTxt=busy?"<span style='background:#0B7DFF;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px'>🚚 مشغول في توصيلة</span>":"<span style='background:#1FC65A;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px'>✅ فاضي</span>";
+    return "<div class='driver-card "+st.cls+"'><div style='display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px'><b style='font-size:18px'>👤 "+d.name+"</b>"+busyTxt+"</div><div style='margin-top:8px;line-height:1.9;font-size:14px'>📱 "+(d.phone||"-")+"<br>🪪 رخصة: "+(d.licenseType||"-")+(d.licenseNo?" - رقم: "+d.licenseNo:"")+"<br>📅 تنتهي: <b>"+(d.end||"مش متسجلة")+"</b><br><b>"+st.label+"</b>"+(d.car?"<br>🚗 عربيته: "+d.car:"")+(d.notes?"<br>📝 "+d.notes:"")+"</div><div style='display:flex;gap:6px;margin-top:10px;flex-wrap:wrap'><button class='smallBtn' style='background:#25D366' onclick='callDriver("+orig+")'>📲 واتساب للسواق</button><button class='smallBtn' style='background:#1FC65A' onclick='renewDriverLicense("+orig+")'>🔄 جدد الرخصة</button><button class='smallBtn edit' onclick='editDriver("+orig+")'>تعديل</button><button class='smallBtn del' onclick='deleteDriver("+orig+")'>حذف</button></div></div>";
   }).join("");
-  var urgent = cars.filter(function(c){return daysLeft(c.end)<=30});
-  var expired = cars.filter(function(c){return daysLeft(c.end)<0});
-  if(summary) summary.innerHTML = "<span style='background:#fff;color:#111;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:900'>🚗 الكل: "+cars.length+"</span><span style='background:#DC3545;color:#fff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:900'>⛔ منتهي: "+expired.length+"</span><span style='background:#FFD700;color:#111;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:900'>⚠️ قرب يخلص: "+urgent.length+"</span>";
+  var urgent=drivers.filter(function(d){return d.end && daysLeft(d.end)<=30});
+  var expired=drivers.filter(function(d){return d.end && daysLeft(d.end)<0});
+  if(summary) summary.innerHTML="<span style='background:#fff;color:#111;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:900'>👤 الكل: "+drivers.length+"</span><span style='background:#DC3545;color:#fff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:900'>⛔ رخصته منتهية: "+expired.length+"</span><span style='background:#FFD700;color:#111;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:900'>⚠️ قربت تخلص: "+urgent.length+"</span>";
   if(homeAlert && urgent.length){
-    homeAlert.innerHTML = urgent.map(function(c){ var d=daysLeft(c.end); return "<div class='notif-big' style='cursor:pointer' onclick=\"showTab('cars')\">🚗 <b>تنبيه ترخيص: "+c.name+" ("+c.plate+") - "+carStatus(d).label+"</b><br><small>نهاية الترخيص: "+c.end+" - دوس هنا عشان تشوف التفاصيل</small></div>"; }).join("");
+    homeAlert.innerHTML=urgent.map(function(d){return "<div class='notif-big' style='cursor:pointer' onclick=\"showTab('drivers')\">🪪 <b>تنبيه رخصة سواق: "+d.name+" - "+driverLicenseStatus(d.end).label+"</b><br><small>تنتهي: "+d.end+" - دوس هنا</small></div>";}).join("");
   } else if(homeAlert) homeAlert.innerHTML="";
 }
-var APP_VER=18;
+
+// ===== السيارات =====
+var cars = load("nour_cars", []);
+var carEditIndex = -1;
+function daysLeft(endDate){ if(!endDate) return 9999; var today = new Date(); today.setHours(0,0,0,0); var end = new Date(endDate); end.setHours(0,0,0,0); return Math.ceil((end - today) / (1000*60*60*24)); }
+function carStatus(days){ if(days < 0) return {label:"⛔ انتهى الترخيص من "+Math.abs(days)+" يوم", cls:"car-expired"}; if(days === 0) return {label:"⛔ الترخيص بيخلص النهاردة!", cls:"car-expired"}; if(days <= 7) return {label:"🔴 فاضل "+days+" يوم بس - الحق جدد!", cls:"car-red"}; if(days <= 14) return {label:"🟠 فاضل "+days+" يوم - قرب يخلص", cls:"car-red"}; if(days <= 30) return {label:"🟡 فاضل "+days+" يوم - جهز ورقك", cls:"car-yellow"}; return {label:"🟢 فاضل "+days+" يوم", cls:"car-green"}; }
+function checkCarAlerts(){ var sent = load("nour_car_alerts", {}); var todayStr = new Date().toISOString().slice(0,10); cars.forEach(function(car, idx){ var d = daysLeft(car.end); var needAlert = (d===30||d===14||d===7||d===1||d===0||d<0); if(!needAlert) return; var key = idx+"_"+d+"_"+todayStr; if(sent[key]) return; var msg = "🚗 تنبيه ترخيص: "+car.name+" ("+car.plate+") - "+carStatus(d).label+" - نهاية الترخيص: "+car.end; var exists = notifs.some(function(n){return n.text===msg}); if(!exists){ notifs.unshift({text:msg, by:"نظام السيارات", time:Date.now()}); try{localStorage.setItem("nour_notifs", JSON.stringify(notifs));}catch(e){} if(navigator.onLine) syncNotifs(); } sent[key]=true; }); try{localStorage.setItem("nour_car_alerts", JSON.stringify(sent));}catch(e){} }
+function addCar(){ if(!me){toast("سجل دخولك");return} var name=document.getElementById("carName").value.trim(); var plate=document.getElementById("carPlate").value.trim(); var model=document.getElementById("carModel").value.trim(); var driver=document.getElementById("carDriverSelect").value; var chassis=document.getElementById("carChassis").value.trim(); var start=document.getElementById("carStart").value; var end=document.getElementById("carEnd").value; var notes=document.getElementById("carNotes").value.trim(); if(!name||!plate||!end){toast("اكتب اسم العربية + رقم اللوحة + تاريخ نهاية الترخيص");return} if(driver && driver!=="ميدو"){ var drv=getDriverByName(driver); if(drv && drv.end && daysLeft(drv.end)<0){ if(!confirm("⚠️ رخصة السواق "+driver+" منتهية!\nعايز تربطه بالعربية برضه؟")) return; } } var car={name:name, plate:plate, model:model, driver:driver, chassis:chassis, start:start, end:end, notes:notes, by:me, loc:null}; if(carEditIndex>=0){ car.loc=cars[carEditIndex].loc||null; cars[carEditIndex]=car; addLog("✏️ تعديل عربية", name+" - "+plate+" - سواق: "+driver); carEditIndex=-1; document.getElementById("carFormTitle").innerText="➕ عربية جديدة"; document.getElementById("carSaveBtn").innerText="+ إضافة العربية ✅"; toast("✅ اتعدلت"); } else { cars.unshift(car); addLog("🚗 إضافة عربية", name+" - "+plate+" - سواق: "+driver); toast("✅ العربية اتضافت"); } saveCars(); document.getElementById("carName").value=""; document.getElementById("carPlate").value=""; document.getElementById("carModel").value=""; document.getElementById("carDriverSelect").value=""; document.getElementById("carChassis").value=""; document.getElementById("carStart").value=""; document.getElementById("carEnd").value=""; document.getElementById("carNotes").value=""; checkCarAlerts(); render(); }
+function saveCars(){ try{localStorage.setItem("nour_cars", JSON.stringify(cars));}catch(e){} if(navigator.onLine) syncFirebase(); else addToQueue("car", {at:Date.now()}); }
+function editCar(i){ carEditIndex=i; var c=cars[i]; document.getElementById("carName").value=c.name; document.getElementById("carPlate").value=c.plate; document.getElementById("carModel").value=c.model||""; document.getElementById("carDriverSelect").value=c.driver||""; document.getElementById("carChassis").value=c.chassis||""; document.getElementById("carStart").value=c.start||""; document.getElementById("carEnd").value=c.end||""; document.getElementById("carNotes").value=c.notes||""; document.getElementById("carFormTitle").innerText="✏️ تعديل: "+c.name; document.getElementById("carSaveBtn").innerText="💾 حفظ التعديل ✅"; showTab("cars"); window.scrollTo(0,0); }
+function deleteCar(i){ if(!isAdmin()){ toast("المدير بس"); return; } if(confirm("متأكد تمسح "+cars[i].name+" ؟")){ addLog("🗑️ حذف عربية", cars[i].name+" - "+cars[i].plate); cars.splice(i,1); saveCars(); render(); } }
+function renewCar(i){ var c=cars[i]; var newEnd = prompt("اكتب تاريخ نهاية الترخيص الجديد (مثال: 2027-12-01)", c.end); if(!newEnd) return; cars[i].end=newEnd; addLog("🔄 تجديد ترخيص", c.name+" - الجديد: "+newEnd); saveCars(); checkCarAlerts(); render(); toast("✅ اتجدد لـ "+newEnd); }
+function shareCarWA(i){ var c=cars[i]; var d=daysLeft(c.end); var msg="🚗 ترخيص عربية - نور الدين%0Aالعربية: "+c.name+"%0Aاللوحة: "+c.plate+"%0Aالسواق: "+(c.driver||"-")+"%0Aنهاية الترخيص: "+c.end+"%0Aالمتبقي: "+d+" يوم%0A"+carStatus(d).label; window.open("https://wa.me/201206339004?text="+msg,"_blank"); }
+function timeAgo(ts){ if(!ts) return "لسه مشيرش موقع"; var diff = Math.floor((Date.now()-ts)/1000); if(diff<60) return "من "+diff+" ثانية"; if(diff<3600) return "من "+Math.floor(diff/60)+" دقيقة"; if(diff<86400) return "من "+Math.floor(diff/3600)+" ساعة"; return "من "+Math.floor(diff/86400)+" يوم"; }
+function shareMyLocation(){ if(!me){toast("سجل دخولك الأول");return} var carIdx = Number(document.getElementById("myCarSelect").value); if(isNaN(carIdx)){toast("اختار عربيتك الأول");return} document.getElementById("myLocStatus").innerText="⏳ بجيب موقعك... وافق على إذن الموقع"; if(!navigator.geolocation){toast("موبايلك مش بيدعم الموقع");return} navigator.geolocation.getCurrentPosition(function(pos){ var lat=pos.coords.latitude, lng=pos.coords.longitude; cars[carIdx].loc={lat:lat, lng:lng, time:Date.now(), by:me}; saveCars(); document.getElementById("myLocStatus").innerHTML="✅ اتبعت موقعك - <a href='https://www.google.com/maps?q="+lat+","+lng+"' target='_blank'>افتح على الخريطة</a><br>ميدو هيشوفك دلوقتي"; addLog("📍 شير موقع", cars[carIdx].name+" - شير موقع: "+me); notifs.unshift({text:"📍 "+me+" شير موقعه - العربية: "+cars[carIdx].name+" - افتح صفحة السيارات عشان تشوفه على الخريطة", by:me, time:Date.now()}); try{localStorage.setItem("nour_notifs", JSON.stringify(notifs));}catch(e){} if(navigator.onLine) syncNotifs(); toast("✅ موقعك اتبعت لميدو"); render(); }, function(err){ document.getElementById("myLocStatus").innerText="❌ اترفض إذن الموقع - فعل الـ GPS واسمح للمتصفح"; toast("فعل الـ GPS واسمح للموقع"); }, {enableHighAccuracy:true, timeout:10000}); }
+function refreshLocation(){ loadFirebase(); loadNotifs(false); toast("🔄 حدثت المواقع"); render(); }
+function openCarMap(i){ var c=cars[i]; if(!c.loc){toast("العربية دي لسه مشيرتش موقع");return} window.open("https://www.google.com/maps?q="+c.loc.lat+","+c.loc.lng, "_blank"); }
+function shareCarLocationWA(i){ var c=cars[i]; if(!c.loc){toast("لسه مشيرش موقع");return} var msg="📍 مكان العربية دلوقتي - نور الدين%0Aالعربية: "+c.name+"%0Aاللوحة: "+c.plate+"%0Aالسواق: "+(c.loc.by||c.driver||"-")+"%0Aآخر تحديث: "+timeAgo(c.loc.time)+"%0Aالموقع: https://www.google.com/maps?q="+c.loc.lat+","+c.loc.lng; window.open("https://wa.me/201206339004?text="+msg,"_blank"); }
+function renderCars(){ var list=document.getElementById("carList"); var cnt=document.getElementById("carCount"); var homeAlert=document.getElementById("homeCarAlert"); var summary=document.getElementById("carSummary"); var sel=document.getElementById("myCarSelect"); if(sel) sel.innerHTML = cars.length ? cars.map(function(c,i){return "<option value='"+i+"'>🚗 "+c.name+" - "+c.plate+"</option>"}).join("") : "<option value=''>مفيش عربيات - ضيف عربية الأول</option>"; if(cnt) cnt.innerText=cars.length; if(!list) return; if(!cars.length){ list.innerHTML="<p style='text-align:center;color:#999'>لسه مفيش عربيات - ضيف أول عربية فوق 👆</p>"; if(homeAlert) homeAlert.innerHTML=""; if(summary) summary.innerHTML=""; return; } var sorted = cars.slice().sort(function(a,b){return daysLeft(a.end)-daysLeft(b.end)}); list.innerHTML = sorted.map(function(c){ var origIdx = cars.indexOf(c); var d = daysLeft(c.end); var st = carStatus(d); var busy = deliveries.filter(function(del){return del.car===c.name && del.status!=="done"}).length>0; var busyTxt = busy ? "<span style='background:#0B7DFF;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px'>🚚 مشغولة في توصيلة</span>" : "<span style='background:#1FC65A;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px'>✅ فاضية</span>"; var drvObj=getDriverByName(c.driver); var drvInfo = drvObj ? "<br>📱 رقم السواق: "+(drvObj.phone||"-")+"<br>🪪 رخصة السواق: "+driverLicenseStatus(drvObj.end).label : ""; var locTxt = c.loc ? "📍 آخر مكان: <a href='https://www.google.com/maps?q="+c.loc.lat+","+c.loc.lng+"' target='_blank' style='font-weight:900'>افتح على الخريطة 🗺️</a><br><small>شيره "+(c.loc.by||c.driver||"")+" - "+timeAgo(c.loc.time)+"</small>" : "📍 لسه مشيرش موقع"; return "<div class='car-card "+st.cls+"'><div style='display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px'><b style='font-size:18px'>🚗 "+c.name+"</b><span style='background:#111;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px'>"+c.plate+"</span></div><div style='margin-top:6px'>"+busyTxt+"</div><div style='margin-top:8px;line-height:1.9;font-size:14px'>"+(c.model?"🏭 "+c.model+"<br>":"")+(c.driver?"👤 السواق: <b>"+c.driver+"</b>"+drvInfo+"<br>":"")+(c.chassis?"🔩 شاسيه: "+c.chassis+"<br>":"")+"📅 من: "+(c.start||"-")+" - إلى: <b>"+c.end+"</b><br><b style='font-size:16px'>"+st.label+"</b>"+(c.notes?"<br>📝 "+c.notes:"")+"<br><br><div style='background:#fff;padding:10px;border-radius:12px;color:#111'>"+locTxt+"</div></div><div style='display:flex;gap:6px;margin-top:10px;flex-wrap:wrap'><button class='smallBtn' style='background:#0B7DFF' onclick='openCarMap("+origIdx+")'>🗺️ شوفها على الخريطة</button><button class='smallBtn' style='background:#25D366' onclick='shareCarLocationWA("+origIdx+")'>📲 ابعت موقعها واتساب</button><button class='smallBtn' style='background:#1FC65A' onclick='renewCar("+origIdx+")'>🔄 جدد الترخيص</button><button class='smallBtn edit' onclick='editCar("+origIdx+")'>تعديل</button><button class='smallBtn del' onclick='deleteCar("+origIdx+")'>حذف</button></div></div>"; }).join(""); var urgent = cars.filter(function(c){return daysLeft(c.end)<=30}); var expired = cars.filter(function(c){return daysLeft(c.end)<0}); if(summary) summary.innerHTML = "<span style='background:#fff;color:#111;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:900'>🚗 الكل: "+cars.length+"</span><span style='background:#DC3545;color:#fff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:900'>⛔ منتهي: "+expired.length+"</span><span style='background:#FFD700;color:#111;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:900'>⚠️ قرب يخلص: "+urgent.length+"</span>"; if(homeAlert && urgent.length){ homeAlert.innerHTML = urgent.map(function(c){ var d=daysLeft(c.end); return "<div class='notif-big' style='cursor:pointer' onclick=\"showTab('cars')\">🚗 <b>تنبيه ترخيص: "+c.name+" ("+c.plate+") - "+carStatus(d).label+"</b><br><small>نهاية الترخيص: "+c.end+" - دوس هنا عشان تشوف التفاصيل</small></div>"; }).join(""); } else if(homeAlert) homeAlert.innerHTML=""; }
+
+// ===== التوصيلات =====
+var deliveries = load("nour_deliveries", []);
+function isCarBusy(carName){ return deliveries.some(function(d){return d.car===carName && d.status!=="done"}); }
+function addDelivery(){ if(!me){toast("سجل دخولك");return} var cust=document.getElementById("delCust").value.trim(); var addr=document.getElementById("delAddr").value.trim(); var phone=document.getElementById("delPhone").value.trim(); var itemsTxt=document.getElementById("delItems").value.trim(); var car=document.getElementById("delCar").value; var driver=document.getElementById("delDriver").value; var notes=document.getElementById("delNotes").value.trim(); if(!cust||!addr||!car||!driver){toast("اكتب اسم العميل + العنوان + اختار العربية + السواق");return} if(isCarBusy(car)){ var go = confirm("⚠️ العربية "+car+" مشغولة دلوقتي في توصيلة تانية!\nعايز تضيف التوصيلة دي برضه ولا تختار عربية فاضية؟\nدوس OK عشان تضيفها برضه، Cancel عشان تختار عربية تانية"); if(!go) return; } if(isDriverBusy(driver)){ var go2 = confirm("⚠️ السواق "+driver+" مشغول دلوقتي في توصيلة تانية!\nعايز تضيفه برضه؟"); if(!go2) return; } var drvObj=getDriverByName(driver); if(drvObj && drvObj.end && daysLeft(drvObj.end)<0){ if(!confirm("⛔ رخصة السواق "+driver+" منتهية!\nمتأكد عايز تبعته مشوار؟")) return; } deliveries.unshift({cust:cust, addr:addr, phone:phone, items:itemsTxt, car:car, driver:driver, notes:notes, status:"pending", by:me, time:Date.now()}); addLog("🚚 توصيلة جديدة", cust+" - "+addr+" - عربية: "+car+" - سواق: "+driver); notifs.unshift({text:"🚚 توصيلة جديدة: "+cust+" - "+addr+" - العربية: "+car+" - السواق: "+driver, by:me, time:Date.now()}); try{localStorage.setItem("nour_notifs", JSON.stringify(notifs)); localStorage.setItem("nour_deliveries", JSON.stringify(deliveries));}catch(e){} if(navigator.onLine){ syncNotifs(); syncFirebase(); } document.getElementById("delCust").value=""; document.getElementById("delAddr").value=""; document.getElementById("delPhone").value=""; document.getElementById("delItems").value=""; document.getElementById("delNotes").value=""; toast("✅ التوصيلة اتضافت - العربية والسواق بقوا مشغولين"); render(); }
+function setDeliveryStatus(i, status){ var d=deliveries[i]; d.status=status; if(status==="ongoing") addLog("🚚 توصيلة اتحركت", d.cust+" - "+d.car+" - "+d.driver); if(status==="done") addLog("✅ توصيلة اتوصلت", d.cust+" - "+d.car+" - "+d.driver+" - رجع فاضي"); try{localStorage.setItem("nour_deliveries", JSON.stringify(deliveries));}catch(e){} if(navigator.onLine) syncFirebase(); toast(status==="ongoing"?"🚚 العربية اتحركت":status==="done"?"✅ اتوصلت - العربية والسواق بقوا فاضيين":"تم"); render(); }
+function deleteDelivery(i){ if(confirm("متأكد تمسح التوصيلة دي؟")){ addLog("🗑️ حذف توصيلة", deliveries[i].cust+" - "+deliveries[i].addr); deliveries.splice(i,1); try{localStorage.setItem("nour_deliveries", JSON.stringify(deliveries));}catch(e){} if(navigator.onLine) syncFirebase(); render(); } }
+function clearDoneDeliveries(){ deliveries = deliveries.filter(function(d){return d.status!=="done"}); try{localStorage.setItem("nour_deliveries", JSON.stringify(deliveries));}catch(e){} if(navigator.onLine) syncFirebase(); render(); toast("🧹 اتمسحت اللي اتوصلت"); }
+function openDeliveryMap(i){ var d=deliveries[i]; window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d.addr), "_blank"); }
+function shareDeliveryWA(i){ var d=deliveries[i]; var drv=getDriverByName(d.driver); var msg="🚚 توصيلة - نور الدين%0Aالعميل: "+d.cust+"%0Aالعنوان: "+d.addr+"%0Aالموبايل: "+(d.phone||"-")+"%0Aالبضاعة: "+(d.items||"-")+"%0Aالعربية: "+d.car+"%0Aالسواق: "+d.driver+(drv?" - "+drv.phone:"")+"%0Aالحالة: "+(d.status==="pending"?"بستنى":d.status==="ongoing"?"في الطريق":"اتوصلت"); window.open("https://wa.me/201206339004?text="+msg,"_blank"); }
+function renderDeliveries(){ var list=document.getElementById("delList"); var cnt=document.getElementById("delCount"); var summary=document.getElementById("deliverySummary"); var homeAlert=document.getElementById("homeDeliveryAlert"); var carSel=document.getElementById("delCar"); if(carSel){ carSel.innerHTML = "<option value=''>🚗 اختار العربية</option>" + cars.map(function(c){ var busy = isCarBusy(c.name); return "<option value='"+c.name+"'>"+(busy?"🔴 مشغولة - ":"🟢 فاضية - ")+c.name+" - "+c.plate+"</option>"; }).join(""); if(!cars.length) carSel.innerHTML="<option value=''>مفيش عربيات - ضيف عربية الأول</option>"; } if(cnt) cnt.innerText=deliveries.length; var pending = deliveries.filter(function(d){return d.status==="pending"}).length; var ongoing = deliveries.filter(function(d){return d.status==="ongoing"}).length; var done = deliveries.filter(function(d){return d.status==="done"}).length; if(summary) summary.innerHTML = "<span style='background:#FFD700;color:#111;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:900'>⏳ بستنى: "+pending+"</span><span style='background:#0B7DFF;color:#fff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:900'>🚚 في الطريق: "+ongoing+"</span><span style='background:#1FC65A;color:#fff;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:900'>✅ اتوصلت: "+done+"</span>"; if(!list) return; if(!deliveries.length){ list.innerHTML="<p style='text-align:center;color:#999'>مفيش توصيلات النهاردة - ضيف أول توصيلة فوق 👆</p>"; if(homeAlert) homeAlert.innerHTML=""; return; } list.innerHTML = deliveries.map(function(d,i){ var cls = d.status==="pending"?"del-pending":d.status==="ongoing"?"del-ongoing":"del-done"; var statusTxt = d.status==="pending"?"⏳ بستنى - لسه متحركتش":d.status==="ongoing"?"🚚 في الطريق دلوقتي":"✅ اتوصلت"; var carObj = cars.find(function(c){return c.name===d.car}); var drvObj=getDriverByName(d.driver); var carLocBtn = (carObj && carObj.loc) ? "<button class='smallBtn' style='background:#0B7DFF' onclick='openCarMap("+cars.indexOf(carObj)+")'>📍 مكان العربية دلوقتي</button>" : ""; return "<div class='delivery-card "+cls+"'><div style='display:flex;justify-content:space-between'><b style='font-size:17px'>👤 "+d.cust+"</b><span style='font-size:12px;background:#111;color:#fff;padding:4px 10px;border-radius:20px'>"+statusTxt+"</span></div><div style='margin-top:8px;line-height:1.9;font-size:14px'>📍 العنوان: <b>"+d.addr+"</b><br>📱 "+(d.phone||"-")+"<br>🛒 "+(d.items||"-")+"<br>🚗 العربية: <b>"+d.car+"</b><br>👤 السواق: <b>"+d.driver+"</b>"+(drvObj?" - 📱 "+drvObj.phone:"")+(d.notes?"<br>📝 "+d.notes:"")+"</div><div style='display:flex;gap:6px;margin-top:10px;flex-wrap:wrap'>"+(d.status==="pending"?"<button class='smallBtn' style='background:#0B7DFF' onclick='setDeliveryStatus("+i+",\"ongoing\")'>🚚 اتحرك</button>":"")+(d.status!=="done"?"<button class='smallBtn' style='background:#1FC65A' onclick='setDeliveryStatus("+i+",\"done\")'>✅ اتوصلت - العربية فاضية</button>":"")+carLocBtn+"<button class='smallBtn' style='background:#FF6B00' onclick='openDeliveryMap("+i+")'>🗺️ افتح العنوان على الخريطة</button><button class='smallBtn' style='background:#25D366' onclick='shareDeliveryWA("+i+")'>📲 واتساب</button><button class='smallBtn del' onclick='deleteDelivery("+i+")'>حذف</button></div></div>"; }).join(""); var active = deliveries.filter(function(d){return d.status!=="done"}); if(homeAlert && active.length){ homeAlert.innerHTML = "<div class='card' style='background:#E3F2FD;border:2px solid #0B7DFF;cursor:pointer' onclick=\"showTab('deliveries')\"><h3>🚚 توصيلات شغالة دلوقتي - "+active.length+"</h3>"+active.slice(0,2).map(function(d){return "<div style='padding:6px 0'>🚗 "+d.car+" - 👤 "+d.driver+" - رايح لـ "+d.cust+" - "+d.addr+" - "+(d.status==="ongoing"?"في الطريق":"بستنى")+"</div>"}).join("")+"<small>دوس هنا عشان تشوف كل التوصيلات</small></div>"; } else if(homeAlert) homeAlert.innerHTML=""; }
+var APP_VER=20;
 var DB="https://noureldeen-b5048-default-rtdb.firebaseio.com";
 var users={"01206339004":{name:"ميدو",pin:"1111",role:"admin"},"01020309457":{name:"اسلام",pin:"2222",role:"staff"},"01282740645":{name:"عبد الرحمن",pin:"3333",role:"staff"},"01228720751":{name:"اشرف",pin:"4444",role:"staff"},"01110856636":{name:"تامر",pin:"5555",role:"staff"}};
 var ALL_STAFF=["201206339004","201020309457","201282740645","201228720751","201110856636"];
@@ -270,17 +292,17 @@ var defaultItems=[{name:"نسكافيه 50 جرام",price:0},{name:"ماكست�
 var items=load("nour_items",defaultItems);if(!items||!items.length)items=defaultItems.slice();var staff=load("nour_staff",ALL_STAFF.slice());ALL_STAFF.forEach(function(n){if(staff.indexOf(n)===-1)staff.push(n);});
 function fixItems(){if(items.length>0 && !confirm("عندك "+items.length+" صنف، متأكد ترجع الأصلية؟"))return;items=defaultItems.slice();save();render();toast("✅ الأصناف رجعت - "+items.length+" صنف");addLog("🔧 رجع الأصناف","رجع "+items.length+" صنف أصلي");}
 var qtys=items.map(function(){return 0});var tasks=load("tasks",[]),chats=load("chats",[{from:"ميدو",text:"صباح الخير 💪"}]),points=load("points",{"ميدو":0,"اسلام":0,"عبد الرحمن":0,"اشرف":0,"تامر":0}),attendance=load("att",{}),orders=load("orders",[]),arrivals=load("arr",[]),aiChats=[{from:"ai",text:"أهلا بيك 👋"}];
-var me=localStorage.getItem("me")||"",myPhone=localStorage.getItem("myPhone")||"";var customers=load("nour_customers",[]);var notifs=load("nour_notifs",[]);var lastNotifSeen=Number(localStorage.getItem("lastNotifSeen")||0);var orderImg="";var arrImg="";var editIndex=-1;var PAGES=["home","price","orders","items","tasks","ai","chat","stock","team","notif","account","logs","cars"];var lastArrCount=arrivals.length;
+var me=localStorage.getItem("me")||"",myPhone=localStorage.getItem("myPhone")||"";var customers=load("nour_customers",[]);var notifs=load("nour_notifs",[]);var lastNotifSeen=Number(localStorage.getItem("lastNotifSeen")||0);var orderImg="";var arrImg="";var editIndex=-1;var PAGES=["home","price","orders","items","tasks","ai","chat","stock","team","notif","account","logs","cars","deliveries","drivers"];var lastArrCount=arrivals.length;
 function save(){try{localStorage.setItem("tasks",JSON.stringify(tasks));localStorage.setItem("chats",JSON.stringify(chats));localStorage.setItem("points",JSON.stringify(points));localStorage.setItem("att",JSON.stringify(attendance));localStorage.setItem("orders",JSON.stringify(orders));localStorage.setItem("arr",JSON.stringify(arrivals));localStorage.setItem("nour_items",JSON.stringify(items));localStorage.setItem("nour_staff",JSON.stringify(staff));localStorage.setItem("nour_customers",JSON.stringify(customers));localStorage.setItem("nour_notifs",JSON.stringify(notifs));localStorage.setItem("me",me);localStorage.setItem("myPhone",myPhone);}catch(e){}syncFirebase();}
-function syncFirebase(){if(!navigator.onLine){updateOfflineUI();return;}fetch(DB+"/nour_app.json",{method:"PUT",body:JSON.stringify({items:items,staff:staff,tasks:tasks,chats:chats,points:points,att:attendance,orders:orders,arr:arrivals,customers:customers,cars:cars,updated:Date.now()})}).then(function(){var s=document.getElementById("syncStatus");if(s)s.innerText="☁️ متصل ✅";}).catch(function(){addToQueue("sync",{at:Date.now()});});}
-function loadFirebase(){if(!navigator.onLine){updateOfflineUI();return}fetch(DB+"/nour_app.json").then(function(r){return r.json()}).then(function(d){if(!d)return;if(d.items && d.items.length>0)items=d.items;if(d.staff&&d.staff.length)staff=d.staff;ALL_STAFF.forEach(function(n){if(staff.indexOf(n)===-1)staff.push(n);});if(d.tasks)tasks=d.tasks;if(d.chats)chats=d.chats;if(d.points)points=d.points;if(d.att)attendance=d.att;if(d.orders)orders=d.orders;if(d.cars)cars=d.cars;if(d.arr){if(d.arr.length>lastArrCount&&lastArrCount>0){var newest=d.arr[0];speakArr(newest.name);}arrivals=d.arr;lastArrCount=arrivals.length;}if(d.customers)customers=d.customers;qtys=items.map(function(){return 0});try{localStorage.setItem("nour_items",JSON.stringify(items));localStorage.setItem("orders",JSON.stringify(orders));localStorage.setItem("nour_staff",JSON.stringify(staff));localStorage.setItem("nour_cars",JSON.stringify(cars));}catch(e){}render();checkCarAlerts();}).catch(function(){updateOfflineUI();});}
+function syncFirebase(){if(!navigator.onLine){updateOfflineUI();return;}fetch(DB+"/nour_app.json",{method:"PUT",body:JSON.stringify({items:items,staff:staff,tasks:tasks,chats:chats,points:points,att:attendance,orders:orders,arr:arrivals,customers:customers,cars:cars,deliveries:deliveries,drivers:drivers,updated:Date.now()})}).then(function(){var s=document.getElementById("syncStatus");if(s)s.innerText="☁️ متصل ✅";}).catch(function(){addToQueue("sync",{at:Date.now()});});}
+function loadFirebase(){if(!navigator.onLine){updateOfflineUI();return}fetch(DB+"/nour_app.json").then(function(r){return r.json()}).then(function(d){if(!d)return;if(d.items && d.items.length>0)items=d.items;if(d.staff&&d.staff.length)staff=d.staff;ALL_STAFF.forEach(function(n){if(staff.indexOf(n)===-1)staff.push(n);});if(d.tasks)tasks=d.tasks;if(d.chats)chats=d.chats;if(d.points)points=d.points;if(d.att)attendance=d.att;if(d.orders)orders=d.orders;if(d.cars)cars=d.cars;if(d.deliveries)deliveries=d.deliveries;if(d.drivers)drivers=d.drivers;if(d.arr){if(d.arr.length>lastArrCount&&lastArrCount>0){var newest=d.arr[0];speakArr(newest.name);}arrivals=d.arr;lastArrCount=arrivals.length;}if(d.customers)customers=d.customers;qtys=items.map(function(){return 0});try{localStorage.setItem("nour_items",JSON.stringify(items));localStorage.setItem("orders",JSON.stringify(orders));localStorage.setItem("nour_staff",JSON.stringify(staff));localStorage.setItem("nour_cars",JSON.stringify(cars));localStorage.setItem("nour_deliveries",JSON.stringify(deliveries));localStorage.setItem("nour_drivers",JSON.stringify(drivers));}catch(e){}render();checkCarAlerts();checkDriverAlerts();}).catch(function(){updateOfflineUI();});}
 function loadNotifs(manual){if(!navigator.onLine){if(manual)toast("📴 انت اوفلاين - التنبيهات المحفوظة ظاهرة");return}fetch(DB+"/nour_notifs.json").then(function(r){return r.json()}).then(function(d){if(!d)return;var arr=Array.isArray(d)?d:d.list||[];if(arr.length===0)return;notifs=arr;try{localStorage.setItem("nour_notifs",JSON.stringify(notifs));}catch(e){}render();if(manual)toast("✅ اتحدثت");}).catch(function(){if(manual)toast("⚠️ مفيش نت - شغال اوفلاين");});}
 function syncNotifs(){if(!navigator.onLine){return}fetch(DB+"/nour_notifs.json",{method:"PUT",body:JSON.stringify({list:notifs,updated:Date.now()})}).then(function(){var s=document.getElementById("syncStatus");if(s)s.innerText="☁️ التنبيه اترفع ✅";}).catch(function(){});}
 function toast(m){var t=document.getElementById("toast");t.innerText=m;t.style.display="block";setTimeout(function(){t.style.display="none"},3500)}
 function checkUpdate(){if(!navigator.onLine)return;fetch(DB+"/nour_version.json").then(function(r){return r.json()}).then(function(d){var v=d?d.ver||0:0;if(v>APP_VER){document.getElementById("updateBar").style.display="block";}}).catch(function(){});}
 function doUpdate(){localStorage.setItem("forceUpdate",Date.now());location.reload(true);}
 function publishUpdate(){if(me!=="ميدو"){toast("المدير بس");return}var nv=Number(document.getElementById("newVerInput").value||0);if(!nv){toast("اكتب رقم النسخة الجديدة");return}fetch(DB+"/nour_version.json",{method:"PUT",body:JSON.stringify({ver:nv,by:me,time:Date.now()})}).then(function(){toast("🚀 اتنشر التحديث v"+nv+" - كل الموظفين هيجيلهم بار التحديث");}).catch(function(){toast("مفيش نت");});}
-function showTab(t){if(t==="logs"&&!isAdmin()){toast("المدير بس اللي يشوف السجل 👑");return}for(var i=0;i<PAGES.length;i++){var p=document.getElementById("page-"+PAGES[i]);if(p)p.className="page"+(PAGES[i]===t?" active":"");}var nav=document.getElementById("nav").children;var navKeys=["home","orders","stock","notif","team","account"];for(var j=0;j<nav.length;j++){nav[j].className=(navKeys[j]===t?"active":"");}window.scrollTo(0,0);render();if(t==="notif")loadNotifs(false);if(t==="ai")renderAI();if(t==="logs"){loadLogs();renderLogs();}if(t==="cars"){checkCarAlerts();renderCars();}}
+function showTab(t){if(t==="logs"&&!isAdmin()){toast("المدير بس اللي يشوف السجل 👑");return}for(var i=0;i<PAGES.length;i++){var p=document.getElementById("page-"+PAGES[i]);if(p)p.className="page"+(PAGES[i]===t?" active":"");}var nav=document.getElementById("nav").children;var navKeys=["home","orders","stock","notif","team","account"];for(var j=0;j<nav.length;j++){nav[j].className=(navKeys[j]===t?"active":"");}window.scrollTo(0,0);render();if(t==="notif")loadNotifs(false);if(t==="ai")renderAI();if(t==="logs"){loadLogs();renderLogs();}if(t==="cars"){checkCarAlerts();renderCars();}if(t==="deliveries"){renderDeliveries();}if(t==="drivers"){checkDriverAlerts();renderDrivers();}}
 function doLogin(ph,pin){var u=users[ph];if(!u){toast("رقم غلط");return false}if(u.pin!==pin){toast("رقم سري غلط");return false}me=u.name;myPhone=ph;save();addLog("🔑 دخول","دخل التطبيق");toast("أهلا يا "+me+(isAdmin()?" 👑 مدير":""));loadNotifs(false);showTab("home");return true}
 function login(){var ph=fixNum(document.getElementById("phoneInput").value);var pin=fixNum(document.getElementById("pinInput").value);if(ph.indexOf("20")===0&&ph.length===12)ph="0"+ph.slice(2);doLogin(ph,pin);}
 function quickLogin(){doLogin("01206339004","1111");}
@@ -322,7 +344,7 @@ function sendChat(){var inp=document.getElementById("chatInput");if(!inp.value.t
 function renderAI(){document.getElementById("aiBox").innerHTML=aiChats.map(function(c){return '<div class="msg '+(c.from==="me"?"me":"")+'"><div class="bubble">'+c.text+'</div></div>'}).join("");}
 function askQ(q){document.getElementById("aiInput").value=q;sendAI();}
 function sendAI(){var inp=document.getElementById("aiInput"),q=inp.value.trim();if(!q)return;aiChats.push({from:"me",text:q});inp.value="";renderAI();setTimeout(function(){aiChats.push({from:"ai",text:bot(q)});renderAI();},300);}
-function bot(q){q=q.toLowerCase();var ts=orders.reduce(function(a,o){return a+o.price},0);if(q.indexOf("ترخيص")>-1||q.indexOf("عرب")>-1||q.indexOf("سيار")>-1){if(!cars.length)return "🚗 لسه مفيش عربيات متسجلة";return "🚗 تراخيص العربيات:<br>"+cars.map(function(c){var d=daysLeft(c.end);return "• "+c.name+" ("+c.plate+") - "+carStatus(d).label+" - تنتهي "+c.end}).join("<br>");}if(q.indexOf("بلح")>-1||q.indexOf("اسعار")>-1)return "🌴 أسعار البلح: النجمتين ١٠ كيلو ٤٨٠ ج";if(q.indexOf("وصل")>-1)return "📦 اللي وصل:<br>"+arrivals.map(function(a){return "• "+a.name+" - "+a.qty}).join("<br>");if(q.indexOf("مبيعات")>-1)return "💰 مبيعات: "+orders.length+" طلب - "+ts+" ج";return "جرب: ترخيص العربيات فاضل عليه كام؟";}
+function bot(q){q=q.toLowerCase();var ts=orders.reduce(function(a,o){return a+o.price},0);if(q.indexOf("سواق")>-1){if(!drivers.length)return "👤 لسه مفيش سواقين";return "👤 السواقين:<br>"+drivers.map(function(d){return "• "+d.name+" - "+(d.phone||"-")+" - "+driverLicenseStatus(d.end).label+" - "+(isDriverBusy(d.name)?"مشغول":"فاضي")}).join("<br>");}if(q.indexOf("فين")>-1||q.indexOf("مكان")>-1||q.indexOf("عرب")>-1&&q.indexOf("ترخيص")==-1){if(!cars.length)return "🚗 لسه مفيش عربيات";return "📍 العربيات فين دلوقتي:<br>"+cars.map(function(c){return "• "+c.name+" - "+(c.loc?"آخر مكان من "+timeAgo(c.loc.time)+" - افتح الخريطة من صفحة السيارات":"لسه مشيرش موقع")}).join("<br>");}if(q.indexOf("توصيل")>-1){if(!deliveries.length)return "🚚 مفيش توصيلات النهاردة";return "🚚 التوصيلات:<br>"+deliveries.map(function(d){return "• "+d.cust+" - "+d.addr+" - "+d.car+" - "+d.driver+" - "+(d.status==="done"?"اتوصلت":d.status==="ongoing"?"في الطريق":"بستنى")}).join("<br>");}if(q.indexOf("ترخيص")>-1){if(!cars.length)return "🚗 لسه مفيش عربيات متسجلة";return "🚗 تراخيص العربيات:<br>"+cars.map(function(c){var d=daysLeft(c.end);return "• "+c.name+" ("+c.plate+") - "+carStatus(d).label+" - تنتهي "+c.end}).join("<br>");}if(q.indexOf("بلح")>-1||q.indexOf("اسعار")>-1)return "🌴 أسعار البلح: النجمتين ١٠ كيلو ٤٨٠ ج";if(q.indexOf("وصل")>-1)return "📦 اللي وصل:<br>"+arrivals.map(function(a){return "• "+a.name+" - "+a.qty}).join("<br>");if(q.indexOf("مبيعات")>-1)return "💰 مبيعات: "+orders.length+" طلب - "+ts+" ج";return "جرب: مين السواقين؟";}
 function arrHTML(a){return '<div class="arr"><b>📦 '+a.name+'</b> - '+a.qty+'<br><small>'+a.supplier+(isAdmin()?' • '+a.price+' ج سعر جملة':'')+' • '+a.by+' • '+a.time+'</small>'+(a.img?"<br><img src='"+a.img+"' style='width:100%;border-radius:14px;margin-top:8px' onclick=\"window.open(this.src,'_blank')\">":"")+'<br><button onclick="resendArrWA(\''+a.name.replace(/'/g,"")+'\',\''+a.qty+'\',\''+a.supplier.replace(/'/g,"")+'\','+a.price+','+(a.img?1:0)+')" style="border:none;background:#25D366;color:#fff;padding:7px 12px;border-radius:9px;margin-top:8px;font-weight:700">📲 ابعتها واتساب تاني</button></div>';}
 function resendArrWA(n,q,s,p,has){sendArrWhatsApp(n,q,s,p,has?true:false);}
 function addItem(){var n=document.getElementById("newName").value.trim();var p=Number(document.getElementById("newPrice").value||0);if(!n){toast("اكتب اسم الصنف");return}if(editIndex>=0){var old=items[editIndex].name;items[editIndex]={name:n,price:p};editIndex=-1;document.getElementById("saveBtn").innerText="+ إضافة الصنف ✅";addLog("✏️ تعديل صنف",old+" → "+n+" - "+p+" ج");}else{items.push({name:n,price:p});addLog("➕ إضافة صنف",n+" - "+p+" ج");}save();document.getElementById("newName").value="";document.getElementById("newPrice").value="0";toast("تم حفظ الصنف ✅");render();}
@@ -330,11 +352,11 @@ function editItem(i){if(!isAdmin())return toast("المدير بس اللي يع
 function deleteItem(i){if(!isAdmin())return toast("المدير بس اللي يمسح 👑");if(confirm("متأكد تمسح "+items[i].name+" ؟")){addLog("🗑️ حذف صنف",items[i].name+" - "+items[i].price+" ج");items.splice(i,1);save();render();}}
 function addStaff(){if(!isAdmin())return toast("المدير بس");var s=document.getElementById("newStaff").value.trim();if(!s){toast("اكتب رقم الموظف");return}if(staff.indexOf(s)>-1){toast("موجود أصلاً");return}staff.push(s);addLog("👥 إضافة موظف",s);save();document.getElementById("newStaff").value="";toast("تم ✅");render();}
 function deleteStaff(i){if(!isAdmin())return toast("المدير بس");if(confirm("متأكد؟")){addLog("🗑️ حذف موظف",staff[i]);staff.splice(i,1);save();render();}}
-function render(){try{document.getElementById("hello").innerText=me?"أهلا يا "+me+(isAdmin()?" 👑 مدير":"")+" 👋":"أهلا بيك 👋";document.getElementById("role").innerText=me?(isAdmin()?"👑 المدير • شايف كل حاجة":"👤 موظف • شايف شغلك بس"):"🔒 مش مسجل دخول";document.getElementById("avatarLetter").innerText=me?me.charAt(0):"؟";document.getElementById("appVer").innerText="نسخة v"+APP_VER+" - سيارات 🚗";if(me){var lc=document.getElementById("loginCard");if(lc)lc.style.display="none";var ac=document.getElementById("addCard");if(ac)ac.style.display=me==="ميدو"?"block":"none";var auc=document.getElementById("adminUpdateCard");if(auc)auc.style.display=me==="ميدو"?"block":"none";var adm=document.getElementById("adminCard");if(adm)adm.style.display=isAdmin()?"block":"none";}var nc=document.getElementById("notifSendCard");if(nc)nc.style.display=me==="ميدو"?"block":"none";var nl=document.getElementById("notifList");if(nl)nl.innerHTML=notifs.length?notifs.map(function(n){return "<div class='notif-big'><b>📢 "+n.text+"</b><br><small>من "+n.by+"</small></div>"}).join(""):"مفيش تنبيهات لسه";checkNewNotif();var s=Object.keys(points).sort(function(a,b){return points[b]-points[a]});document.getElementById("leader").innerHTML=s.map(function(n){return "<div style='display:flex;justify-content:space-between;padding:7px 0'><b>👤 "+n+"</b><span>⭐ "+points[n]+"</span></div>"}).join("");document.getElementById("arrCount").innerText=arrivals.length;document.getElementById("arrList").innerHTML=arrivals.map(arrHTML).join("");document.getElementById("homeArr").innerHTML=arrivals.slice(0,2).map(arrHTML).join("")||"<p style='color:#999;text-align:center'>لسه مفيش بضاعة</p>";
-var showOrders=myOrders();var showTasks=myTasks();var totalAll=orders.reduce(function(a,o){return a+o.price},0);var totalMine=showOrders.reduce(function(a,o){return a+o.price},0);
+function render(){try{document.getElementById("hello").innerText=me?"أهلا يا "+me+(isAdmin()?" 👑 مدير":"")+" 👋":"أهلا بيك 👋";document.getElementById("role").innerText=me?(isAdmin()?"👑 المدير • شايف كل حاجة":"👤 موظف • شايف شغلك بس"):"🔒 مش مسجل دخول";document.getElementById("avatarLetter").innerText=me?me.charAt(0):"؟";document.getElementById("appVer").innerText="نسخة v"+APP_VER+" - سواقين 👤";if(me){var lc=document.getElementById("loginCard");if(lc)lc.style.display="none";var ac=document.getElementById("addCard");if(ac)ac.style.display=me==="ميدو"?"block":"none";var auc=document.getElementById("adminUpdateCard");if(auc)auc.style.display=me==="ميدو"?"block":"none";var adm=document.getElementById("adminCard");if(adm)adm.style.display=isAdmin()?"block":"none";}var nc=document.getElementById("notifSendCard");if(nc)nc.style.display=me==="ميدو"?"block":"none";var nl=document.getElementById("notifList");if(nl)nl.innerHTML=notifs.length?notifs.map(function(n){return "<div class='notif-big'><b>📢 "+n.text+"</b><br><small>من "+n.by+"</small></div>"}).join(""):"مفيش تنبيهات لسه";checkNewNotif();var s=Object.keys(points).sort(function(a,b){return points[b]-points[a]});document.getElementById("leader").innerHTML=s.map(function(n){return "<div style='display:flex;justify-content:space-between;padding:7px 0'><b>👤 "+n+"</b><span>⭐ "+points[n]+"</span></div>"}).join("");document.getElementById("arrCount").innerText=arrivals.length;document.getElementById("arrList").innerHTML=arrivals.map(arrHTML).join("");document.getElementById("homeArr").innerHTML=arrivals.slice(0,2).map(arrHTML).join("")||"<p style='color:#999;text-align:center'>لسه مفيش بضاعة</p>";
+var showOrders=myOrders();var showTasks=myTasks();var totalAll=orders.reduce(function(a,o){return a+o.price},0);
 var ot=document.getElementById("ordersTitle");if(ot)ot.innerText=isAdmin()?"كل الطلبات (الكل)":"طلباتي بس";var hol=document.getElementById("homeOrdLabel");if(hol)hol.innerText=isAdmin()?"(الكل)":"(طلباتي)";var tt=document.getElementById("tasksTitle");if(tt)tt.innerText=isAdmin()?"المهام (الكل)":"مهامي بس";
-var admSt=document.getElementById("adminStats");if(admSt&&isAdmin())admSt.innerHTML="<div style='display:flex;justify-content:space-between;padding:6px 0'><b>إجمالي الطلبات</b><span>"+orders.length+" طلب</span></div><div style='display:flex;justify-content:space-between;padding:6px 0'><b>إجمالي المبيعات</b><span>"+totalAll+" ج</span></div><div style='display:flex;justify-content:space-between;padding:6px 0'><b>وارد اليوم</b><span>"+arrivals.length+" صنف</span></div><div style='display:flex;justify-content:space-between;padding:6px 0'><b>🚗 العربيات</b><span>"+cars.length+" عربية</span></div>";
-document.getElementById("salesT").innerText=isAdmin()?totalAll:"***";document.getElementById("ordersList").innerHTML=showOrders.map(function(o){return "<div class='arr'><b>"+o.cust+"</b> - "+o.price+" ج<br>"+o.items+"<br>"+(o.img?"<img src='"+o.img+"' style='width:100%;border-radius:14px;margin-top:8px'>":"")+"<br><small>سجله "+o.by+"</small></div>"}).join("")||"<p style='color:#999;text-align:center'>مفيش طلبات</p>";document.getElementById("homeOrd").innerHTML=showOrders.slice(0,2).map(function(o){return "<div class='arr'><b>"+o.cust+"</b> - "+o.price+" ج<br>"+o.items+(o.img?"<br><img src='"+o.img+"' style='width:100%;border-radius:14px;margin-top:6px'>":"")+"<br><small>سجله "+o.by+"</small></div>"}).join("")||"<p style='color:#999;text-align:center'>مفيش طلبات</p>";var l=document.getElementById("list");if(!me)l.innerHTML="سجل دخولك الأول";else{l.innerHTML=showTasks.length?showTasks.map(function(t){var idx=tasks.indexOf(t);return "<div class='arr'><b>"+t.text+"</b><br><small>"+t.emp+" - "+t.status+"</small><br><button onclick='setSt("+idx+",\"done\")' style='border:none;background:#1FC65A;color:#fff;padding:7px 12px;border-radius:9px;margin-top:6px'>✅ اتنفذت</button></div>"}).join(""):"مفيش مهام ليك 🎉";}document.getElementById("teamList").innerHTML=s.map(function(n){return "<div style='display:flex;justify-content:space-between;padding:7px 0'><b>👤 "+n+(n==="ميدو"?" 👑 مدير":"")+"</b><span>⭐ "+points[n]+"</span></div>"}).join("");document.getElementById("attTeam").innerHTML=["ميدو","اسلام","عبد الرحمن","اشرف","تامر"].map(function(n){return "<div style='display:flex;justify-content:space-between;padding:7px 0'><b>"+n+"</b><span>"+(attendance[n]||"لسه")+"</span></div>"}).join("");document.getElementById("chatBox").innerHTML=chats.map(function(c){return '<div class="msg '+(c.from===me?"me":"")+'"><div class="bubble">'+c.text+'</div></div>'}).join("");document.getElementById("accBox").innerHTML=me?"<h3 style='text-align:center'>"+me+(isAdmin()?" 👑 مدير":" 👤 موظف")+"</h3><p style='text-align:center'>"+myPhone+"</p><p style='text-align:center'>⭐ "+points[me]+" نقطة</p><p style='text-align:center;color:#888;font-size:13px'>"+(isAdmin()?"انت شايف كل حاجة":"انت شايف شغلك بس - سعر الجملة والمبيعات الكلية مخفية")+"</p>":"سجل دخولك الأول";var ic=document.getElementById("itemsCount");if(ic)ic.innerText=items.length;var il=document.getElementById("itemsList");if(il)il.innerHTML=items.length?items.map(function(it,i){return "<div class='item'><div><b>"+it.name+"</b><br><small>"+it.price+" ج</small></div><div style='display:flex;gap:5px'>"+(isAdmin()?"<button class='smallBtn edit' onclick='editItem("+i+")'>تعديل</button><button class='smallBtn del' onclick='deleteItem("+i+")'>حذف</button>":"<span style='font-size:11px;color:#999'>مدير بس</span>")+"</div></div>"}).join(""):"<p style='text-align:center;color:#999'>مفيش أصناف - دوس 🔧 رجع الأصناف الأصلية</p>";var sl=document.getElementById("staffList");if(sl)sl.innerHTML=staff.map(function(st,i){var nm=st==="201206339004"?"ميدو":st==="201020309457"?"اسلام":st==="201282740645"?"عبد الرحمن":st==="201228720751"?"اشرف":st==="201110856636"?"تامر":"موظف";return "<div class='item'><div><b>"+nm+"</b><br><small>"+st+"</small></div>"+(isAdmin()?"<button class='smallBtn del' onclick='deleteStaff("+i+")'>حذف</button>":"")+"</div>"}).join("");var sc=document.getElementById("staffCount");if(sc)sc.innerText=staff.length;renderOrderItems();renderLogs();renderCars();checkCarAlerts();updateOfflineUI();}catch(e){}}
-render();renderAI();updateOfflineUI();loadFirebase();loadNotifs(false);loadLogs();checkUpdate();checkCarAlerts();
-setInterval(function(){if(navigator.onLine){loadFirebase();loadNotifs(false);loadLogs();checkUpdate();checkCarAlerts();}else{updateOfflineUI();}},30000);
+var admSt=document.getElementById("adminStats");if(admSt&&isAdmin())admSt.innerHTML="<div style='display:flex;justify-content:space-between;padding:6px 0'><b>إجمالي الطلبات</b><span>"+orders.length+" طلب</span></div><div style='display:flex;justify-content:space-between;padding:6px 0'><b>إجمالي المبيعات</b><span>"+totalAll+" ج</span></div><div style='display:flex;justify-content:space-between;padding:6px 0'><b>وارد اليوم</b><span>"+arrivals.length+" صنف</span></div><div style='display:flex;justify-content:space-between;padding:6px 0'><b>🚗 العربيات</b><span>"+cars.length+" عربية</span></div><div style='display:flex;justify-content:space-between;padding:6px 0'><b>👤 السواقين</b><span>"+drivers.length+" سواق</span></div><div style='display:flex;justify-content:space-between;padding:6px 0'><b>🚚 توصيلات شغالة</b><span>"+deliveries.filter(function(d){return d.status!=='done'}).length+" توصيلة</span></div>";
+document.getElementById("salesT").innerText=isAdmin()?totalAll:"***";document.getElementById("ordersList").innerHTML=showOrders.map(function(o){return "<div class='arr'><b>"+o.cust+"</b> - "+o.price+" ج<br>"+o.items+"<br>"+(o.img?"<img src='"+o.img+"' style='width:100%;border-radius:14px;margin-top:8px'>":"")+"<br><small>سجله "+o.by+"</small></div>"}).join("")||"<p style='color:#999;text-align:center'>مفيش طلبات</p>";document.getElementById("homeOrd").innerHTML=showOrders.slice(0,2).map(function(o){return "<div class='arr'><b>"+o.cust+"</b> - "+o.price+" ج<br>"+o.items+(o.img?"<br><img src='"+o.img+"' style='width:100%;border-radius:14px;margin-top:6px'>":"")+"<br><small>سجله "+o.by+"</small></div>"}).join("")||"<p style='color:#999;text-align:center'>مفيش طلبات</p>";var l=document.getElementById("list");if(!me)l.innerHTML="سجل دخولك الأول";else{l.innerHTML=showTasks.length?showTasks.map(function(t){var idx=tasks.indexOf(t);return "<div class='arr'><b>"+t.text+"</b><br><small>"+t.emp+" - "+t.status+"</small><br><button onclick='setSt("+idx+",\"done\")' style='border:none;background:#1FC65A;color:#fff;padding:7px 12px;border-radius:9px;margin-top:6px'>✅ اتنفذت</button></div>"}).join(""):"مفيش مهام ليك 🎉";}document.getElementById("teamList").innerHTML=s.map(function(n){return "<div style='display:flex;justify-content:space-between;padding:7px 0'><b>👤 "+n+(n==="ميدو"?" 👑 مدير":"")+"</b><span>⭐ "+points[n]+"</span></div>"}).join("");document.getElementById("attTeam").innerHTML=["ميدو","اسلام","عبد الرحمن","اشرف","تامر"].map(function(n){return "<div style='display:flex;justify-content:space-between;padding:7px 0'><b>"+n+"</b><span>"+(attendance[n]||"لسه")+"</span></div>"}).join("");document.getElementById("chatBox").innerHTML=chats.map(function(c){return '<div class="msg '+(c.from===me?"me":"")+'"><div class="bubble">'+c.text+'</div></div>'}).join("");document.getElementById("accBox").innerHTML=me?"<h3 style='text-align:center'>"+me+(isAdmin()?" 👑 مدير":" 👤 موظف")+"</h3><p style='text-align:center'>"+myPhone+"</p><p style='text-align:center'>⭐ "+points[me]+" نقطة</p><p style='text-align:center;color:#888;font-size:13px'>"+(isAdmin()?"انت شايف كل حاجة":"انت شايف شغلك بس - سعر الجملة والمبيعات الكلية مخفية")+"</p>":"سجل دخولك الأول";var ic=document.getElementById("itemsCount");if(ic)ic.innerText=items.length;var il=document.getElementById("itemsList");if(il)il.innerHTML=items.length?items.map(function(it,i){return "<div class='item'><div><b>"+it.name+"</b><br><small>"+it.price+" ج</small></div><div style='display:flex;gap:5px'>"+(isAdmin()?"<button class='smallBtn edit' onclick='editItem("+i+")'>تعديل</button><button class='smallBtn del' onclick='deleteItem("+i+")'>حذف</button>":"<span style='font-size:11px;color:#999'>مدير بس</span>")+"</div></div>"}).join(""):"<p style='text-align:center;color:#999'>مفيش أصناف - دوس 🔧 رجع الأصناف الأصلية</p>";var sl=document.getElementById("staffList");if(sl)sl.innerHTML=staff.map(function(st,i){var nm=st==="201206339004"?"ميدو":st==="201020309457"?"اسلام":st==="201282740645"?"عبد الرحمن":st==="201228720751"?"اشرف":st==="201110856636"?"تامر":"موظف";return "<div class='item'><div><b>"+nm+"</b><br><small>"+st+"</small></div>"+(isAdmin()?"<button class='smallBtn del' onclick='deleteStaff("+i+")'>حذف</button>":"")+"</div>"}).join("");var sc=document.getElementById("staffCount");if(sc)sc.innerText=staff.length;renderOrderItems();renderLogs();renderCars();renderDeliveries();renderDrivers();checkCarAlerts();checkDriverAlerts();updateOfflineUI();}catch(e){}}
+render();renderAI();updateOfflineUI();loadFirebase();loadNotifs(false);loadLogs();checkUpdate();checkCarAlerts();checkDriverAlerts();
+setInterval(function(){if(navigator.onLine){loadFirebase();loadNotifs(false);loadLogs();checkUpdate();checkCarAlerts();checkDriverAlerts();}else{updateOfflineUI();}},30000);
 </script></body></html>
