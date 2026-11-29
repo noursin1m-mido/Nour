@@ -1,176 +1,63 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>التجارية للمواد الغذائية</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><link rel="manifest" href="manifest.json"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>نور الدين</title>
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-body{margin:0;background:#f1f5f1;padding-bottom:90px}
-.header{background:#0b3d1e;text-align:center;padding:18px 12px 16px;border-radius:0 0 28px 28px}
-.header img{width:115px;height:115px;object-fit:cover;border-radius:50%;border:4px solid #d4af37;background:#fff}
-.header h1{color:#fff;margin:10px 0 2px;font-size:23px}
-.header p{color:#d4af37;margin:0;font-size:13px;font-weight:bold}
-.sub{color:#c8e6c9!important;font-weight:normal!important}
-.welcome{background:#fff;margin:14px;border-radius:18px;padding:14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.07)}
-.welcome b{font-size:18px;color:#0b3d1e}
-.welcome span{font-size:13px;color:#777}
-.badge{background:#0b7a3e;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold}
-.version{font-size:11px;color:#999;text-align:center;margin-top:-8px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin:0 14px}
-.grid button{border:none;border-radius:16px;padding:14px 5px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer;font-weight:bold;font-size:13px;color:#0b3d1e}
-.grid button small{display:block;font-size:11px;color:#777;font-weight:normal;margin-top:3px}
-.grid .green{background:#0b7a3e;color:#fff}
-.grid .green small{color:#d1fae5}
-.grid .gold{background:#d4af37;color:#0b3d1e}
-.card{background:#fff;margin:14px;border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
-.card h3{margin:0 0 10px;color:#0b3d1e;font-size:16px;display:flex;justify-content:space-between}
-.card h3 a{font-size:12px;color:#0b7a3e;text-decoration:none}
-.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:5px}
-.tabs button{border:1px solid #ddd;background:#f8f8f8;padding:8px 14px;border-radius:20px;white-space:nowrap;cursor:pointer}
-.tabs button.active{background:#0b3d1e;color:#fff;border-color:#0b3d1e}
-.item{display:flex;justify-content:space-between;align-items:center;background:#f8fdf8;border:1px solid #d8eedd;padding:12px;border-radius:14px;margin-bottom:10px}
-.item b{color:#0b3d1e}.item span{font-size:12px;color:#777}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{width:32px;height:32px;border-radius:50%;border:none;font-size:18px;font-weight:bold;cursor:pointer}
-.minus{background:#eee}.plus{background:#0b7a3e;color:#fff}
-input{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:12px;margin-bottom:10px;font-size:15px}
-.btn{background:#0b7a3e;color:#fff;border:none;padding:13px;border-radius:12px;width:100%;font-size:16px;font-weight:bold;cursor:pointer}
-.btn-gold{background:#d4af37;color:#0b3d1e}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -2px 10px rgba(0,0,0,.1);z-index:99}
-.nav button{flex:1;padding:12px 0 10px;border:none;background:#fff;font-size:11px;color:#777;cursor:pointer}
-.nav button.active{color:#0b7a3e;border-top:3px solid #0b7a3e;font-weight:bold}
-.hidden{display:none}
-</style>
-</head>
-<body>
-
-<div class="header">
-  <img src="logo.jpg" alt="التجارية">
-  <h1>التجارية للمواد الغذائية</h1>
-  <p>أبناء عبد المنعم نور الدين</p>
-  <p class="sub">طنطا • شارع الجلاء</p>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}body{margin:0;background:#FFF8F1;padding-bottom:105px;color:#1A1A1A}
+.header{background:linear-gradient(135deg,#FF6B00,#FF9A3D);color:#fff;padding:20px 16px 22px;border-radius:0 0 28px 28px}
+.header-top{display:flex;justify-content:space-between;align-items:center}.logo{font-size:22px;font-weight:900}.logo span{font-size:13px;opacity:.9;display:block;margin-top:2px}.avatar{width:46px;height:46px;background:#fff;color:#FF6B00;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900}
+#hello{font-size:20px;margin:14px 0 2px}#role{font-size:13px;opacity:.9;margin:0}.sync{font-size:11px;background:rgba(255,255,255,.22);display:inline-block;padding:5px 10px;border-radius:20px;margin-top:8px}
+#notifBell{background:#fff;color:#1A1A1A;padding:12px;border-radius:16px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;font-weight:900;cursor:pointer}#notifBell b{background:#DC3545;color:#fff;min-width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;padding:0 6px}
+.update-bar{background:#FFD700;color:#111;text-align:center;padding:11px;font-weight:900;display:none;position:sticky;top:0;z-index:100;cursor:pointer;border-bottom:3px solid #FF6B00}
+.wrap{padding:14px}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.quick div{background:#fff;border-radius:16px;padding:12px 4px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.05);cursor:pointer}.quick div i{font-size:26px;display:block;margin-bottom:4px}.quick div span{font-size:11px;font-weight:800}
+.card{background:#fff;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 3px 14px rgba(0,0,0,.05)} .card h3{margin:0 0 12px;font-size:17px}
+input,select{width:100%;padding:13px 14px;border:1.5px solid #F0E6DA;background:#FFFBF8;border-radius:14px;margin-bottom:10px;font-size:15px;outline:none}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;font-weight:900;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}.btn-o{background:linear-gradient(135deg,#FF6B00,#FF8A2A);color:#fff}.btn-g{background:#1FC65A;color:#fff}.btn-b{background:#0B7DFF;color:#fff}.btn-light{background:#FFF1E6;color:#FF6B00}
+.page{display:none}.page.active{display:block}.bottom{position:fixed;bottom:10px;left:10px;right:10px;background:#fff;display:flex;padding:8px 6px;border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.16);z-index:50;overflow-x:auto}.bottom div{text-align:center;font-size:10px;color:#A9A9A9;cursor:pointer;flex:1;min-width:58px;padding:7px 2px;border-radius:14px}.bottom div i{font-size:22px;display:block;margin-bottom:2px}.bottom div.active{background:#FFF1E6;color:#FF6B00;font-weight:900}
+.arr{border:1px solid #F0EFEF;background:#FCFCFC;border-radius:16px;padding:12px;margin-bottom:10px}.msg{margin-bottom:8px}.msg.me{text-align:left}.msg .bubble{display:inline-block;padding:10px 12px;border-radius:16px;background:#F0F0F0;max-width:85%}.msg.me .bubble{background:#FF6B00;color:#fff}.chat{display:flex;gap:6px}.chat input{flex:1}.toast{position:fixed;top:12px;left:12px;right:12px;background:#111;color:#fff;padding:13px;border-radius:14px;display:none;z-index:99;text-align:center;font-weight:700}
+.price-wrap{background:#004D38;border-radius:20px;padding:14px;border:3px solid #C5A03C}.price-wrap h3{color:#C5A03C;text-align:center;font-size:22px;margin:6px 0 12px}.p-sec{background:#00382a;color:#C5A03C;text-align:center;padding:10px;border:2px solid #C5A03C;border-radius:12px;font-weight:900;font-size:17px;margin:10px 0 0}table.price{width:100%;border-collapse:collapse;background:#FFFBEE;font-size:14px}table.price th{background:#1a1a1a;color:#fff;padding:9px 4px;font-size:12px}table.price td{padding:9px 4px;text-align:center;border-bottom:1px solid #E8D9A8}table.price td:first-child{text-align:right}.price-gold{color:#B8860B;font-weight:900}
+.item{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #f5f5f5;gap:8px}.qty{display:flex;align-items:center;gap:8px}.qty button{width:32px;height:32px;border:0;border-radius:50%;background:#FFF1E6;color:#FF6B00;font-size:18px;font-weight:900}.qty button:last-child{background:#FF6B00;color:#fff}.smallBtn{border:none;padding:7px 11px;border-radius:9px;color:#fff;font-weight:bold;cursor:pointer}.edit{background:#0d6efd}.del{background:#dc3545}
+.suggest{background:#fff;border:1px solid #eee;border-radius:14px;max-height:220px;overflow:auto;display:none;margin-top:-6px;margin-bottom:8px;position:relative;z-index:20}.suggest div{padding:12px;border-bottom:1px solid #f5f5f5;cursor:pointer}
+.notif-big{background:#FFF0F0;border:2.5px solid #FFD1D1;border-radius:18px;padding:16px;margin-bottom:12px;text-align:center}.notif-big b{font-size:21px;color:#B00000;line-height:1.5;display:block}
+.notif-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}.notif-popup{background:#fff;border-radius:24px;padding:24px;width:100%;max-width:380px;text-align:center;border:5px solid #DC3545}.notif-popup h2{font-size:27px;color:#DC3545;margin:0 0 10px}.notif-popup p{font-size:21px;font-weight:900;line-height:1.6}
+.badge{background:#FF6B00;color:#fff;font-size:11px;padding:3px 8px;border-radius:20px}.switch{display:flex;align-items:center;gap:8px;background:#F8FFF9;border:1.5px solid #D8FFEA;padding:10px 12px;border-radius:12px;margin-bottom:10px;font-size:14px;font-weight:700}.switch input{width:20px;height:20px;margin:0}
+.cam-row{display:flex;gap:8px;margin-bottom:10px}.cam-row label{flex:1;text-align:center;padding:13px 6px;border-radius:14px;font-weight:900;font-size:14px;cursor:pointer}.cam-cam{background:#00C853;color:#fff}.cam-gal{background:#FFF1E6;color:#FF6B00;border:2px dashed #FF6B00}
+</style></head><body>
+<div class="update-bar" id="updateBar" onclick="doUpdate()">🔄 فيه تحديث جديد للتطبيق - دوس هنا للتحديث ✅</div>
+<div class="toast" id="toast"></div>
+<div class="notif-overlay" id="notifOverlay"><div class="notif-popup"><h2>📢 تنبيه مهم !!</h2><p id="bigNotifText"></p><p style="font-size:14px;color:#888" id="bigNotifBy"></p><button class="btn btn-o" onclick="closeBigNotif()">✅ تمام فهمت</button></div></div>
+<div class="header"><div class="header-top"><div class="logo">🌴 نور الدين<span>طنطا • شارع الجلاء</span></div><div class="avatar" id="avatarLetter">؟</div></div><h2 id="hello">أهلا بيك 👋</h2><p id="role">🔒 مش مسجل دخول</p><span id="syncStatus" class="sync">☁️ جاري الاتصال...</span><span id="appVer" class="sync" style="background:rgba(0,0,0,.25)">نسخة v12</span><div id="notifBell" onclick="showTab('notif')"><span>🔔 التنبيهات</span><span><span id="notifCount">0</span> جديد <b id="notifDot">0</b></span></div></div>
+<div class="wrap">
+<div id="page-home" class="page active">
+<div class="card" id="loginCard"><h3>🔒 دخول</h3><input id="phoneInput" placeholder="📱 01206339004" inputmode="tel" value="01206339004"><input id="pinInput" placeholder="🔑 1111" type="password" inputmode="numeric" value="1111"><button class="btn btn-o" onclick="login()">دخول ➜</button><button class="btn btn-b" onclick="quickLogin()" style="margin-top:8px">⚡ دخول سريع كمدير - ميدو</button><p style="font-size:12px;color:#888;text-align:center;line-height:1.8">ميدو: 01206339004 - 1111<br>اسلام: 01020309457 - 2222<br>عبد الرحمن: 01282740645 - 3333<br>اشرف: 01228720751 - 4444<br>تامر: 01110856636 - 5555</p></div>
+<div id="homeNotifBanner"></div>
+<div class="quick"><div onclick="showTab('orders')"><i>🛒</i><span>طلب جديد</span></div><div onclick="showTab('stock')"><i>📦</i><span>بضاعة وصلت</span></div><div onclick="showTab('price')"><i>💰</i><span>الأسعار</span></div><div onclick="showTab('notif')"><i>🔔</i><span>تنبيهات</span></div><div onclick="showTab('tasks')"><i>📋</i><span>المهام</span></div><div onclick="showTab('chat')"><i>💬</i><span>الشات</span></div><div onclick="showTab('ai')"><i>🤖</i><span>نور AI</span></div><div onclick="showTab('items')"><i>🏷️</i><span>الأصناف</span></div></div>
+<div class="card"><h3>📦 وارد اليوم <span class="badge" id="arrCount">0</span></h3><div id="homeArr"></div><button class="btn btn-b" onclick="showTab('stock')">+ تسجيل بضاعة وصلت ➜</button></div>
+<div class="card"><h3>🏆 النقاط</h3><div id="leader"></div></div>
+<div class="card"><h3>🛒 آخر الطلبات</h3><div id="homeOrd"></div></div>
 </div>
-
-<div class="welcome">
-  <div><b>أهلا يا ميدو 👋</b><br><span>المدير 👑 • اليوم: <span id="today"></span></span></div>
-  <div style="text-align:left"><span class="badge">نشط ✅</span><br><span style="font-size:11px">وارد اليوم: <b id="todayTotal" style="color:#0b7a3e">0 ج</b></span></div>
+<div id="page-price" class="page"><div class="price-wrap"><h3>🌴 قائمة أسعار نور الدين 🌴</h3>
+<div class="p-sec">بلح الوادي الجديد</div><table class="price"><tr><th>الصنف</th><th>الماركة</th><th>الوزن</th><th>عدد العلب</th><th>السعر</th></tr><tr><td>بلح نصف جاف الوادي</td><td>النجمتين</td><td>١٠ كيلو</td><td>-</td><td class="price-gold">٤٨٠ ج</td></tr><tr><td>بلح نصف جاف الوادي</td><td>النجمتين</td><td>٥ كيلو</td><td>-</td><td class="price-gold">٢٤٠ ج</td></tr><tr><td>بلح نصف جاف الوادي</td><td>النجمتين</td><td>٧٠٠ جرام</td><td>١٢</td><td class="price-gold">٤٨٠ ج</td></tr><tr><td>بلح نصف جاف الوادي</td><td>النجمتين</td><td>١٤٠٠ جرام</td><td>٨</td><td class="price-gold">٦٠٠ ج</td></tr><tr><td>بلح نصف جاف الوادي</td><td>النجمتين</td><td>٢١٠٠ جرام</td><td>٦</td><td class="price-gold">٦٩٠ ج</td></tr></table>
+<div class="p-sec">بلح سيوي</div><table class="price"><tr><th>الصنف</th><th>الماركة</th><th>الوزن</th><th>عدد العلب</th><th>السعر</th></tr><tr><td>بلح جاف نصف سيوي</td><td>الصائمين</td><td>٥ كيلو</td><td>-</td><td class="price-gold">٢٣٠ ج</td></tr><tr><td>بلح جاف نصف سيوي</td><td>الصائمين</td><td>٧٠٠ جرام</td><td>١٢</td><td class="price-gold">٤٢٠ ج</td></tr><tr><td>بلح جاف نصف سيوي</td><td>الصائمين</td><td>١٤٠٠ جرام</td><td>٨</td><td class="price-gold">٥٤٤ ج</td></tr></table>
+<div class="p-sec">عجوة</div><table class="price"><tr><th>الصنف</th><th>الماركة</th><th>الوزن</th><th>عدد العلب</th><th>السعر</th></tr><tr><td>عجوة الصائمين</td><td>الصائمين</td><td>١ كيلو</td><td>٨</td><td class="price-gold">٣٢٠ ج</td></tr><tr><td>عجوة الصائمين</td><td>الصائمين</td><td>٥٠٠ جرام</td><td>١٢</td><td class="price-gold">٢٤٠ ج</td></tr></table>
+<div style="text-align:center;color:#fff;padding:12px">طنطا - شارع الجلاء - أول شارع حلقة القطن<br><b style="color:#C5A03C;font-size:20px">٠٤٠٣٣٤٩٦٦٨</b></div></div></div>
+<div id="page-orders" class="page"><div class="card"><h3>📝 طلب جديد</h3><input id="custName" placeholder="👤 اسم العميل" onfocus="showCustSuggest()" oninput="showCustSuggest()" autocomplete="off"><div id="custSuggest" class="suggest"></div><input id="custPhone" placeholder="📱 موبايل العميل" type="tel" inputmode="tel"><button class="btn btn-b" onclick="pickContact()" style="margin-bottom:8px">📞 اختار من جهات الاتصال</button><input id="custAddr" placeholder="📍 العنوان"><input id="orderPick" placeholder="🛒 دوس هنا واختار الصنف" onfocus="showOrderPick()" oninput="showOrderPick()" autocomplete="off"><div id="orderSuggest" class="suggest"></div><div id="orderItems"></div><select id="pay"><option>الدفع عند الاستلام</option><option>انستا باي</option><option>فودافون كاش</option><option>تحويل بنكي</option></select><div class="cam-row"><label class="cam-cam">📷 صور بالكاميرا<input type="file" id="orderFileCam" accept="image/*" capture="environment" onchange="previewOrderFile(this)" style="display:none"></label><label class="cam-gal">🖼️ من المعرض<input type="file" id="orderFile" accept="image/*" onchange="previewOrderFile(this)" style="display:none"></label></div><div id="orderFilePreview" style="text-align:center;margin-bottom:8px"></div><button class="btn btn-g" onclick="addOrder()">✅ تسجيل الطلب + واتساب</button></div><div class="card"><h3>🛒 كل الطلبات - <span id="salesT">0</span> ج</h3><div id="ordersList"></div></div></div>
+<div id="page-items" class="page"><div class="card"><h3>🏷️ الأصناف</h3><input id="newName" placeholder="اسم الصنف"><input id="newPrice" placeholder="السعر" type="number" value="0"><button class="btn btn-o" id="saveBtn" onclick="addItem()">+ إضافة الصنف ✅</button><div id="itemsList" style="margin-top:12px"></div></div><div class="card"><h3>👥 أرقام واتساب الموظفين - <span id="staffCount">0</span></h3><input id="newStaff" placeholder="رقم الواتساب: 2012xxxxxxxx"><button class="btn btn-b" onclick="addStaff()">+ إضافة موظف ✅</button><button class="btn btn-g" onclick="fixStaff()" style="margin-top:8px">🔧 اظبط أرقام الموظفين - 5 موظفين</button><div id="staffList" style="margin-top:12px"></div></div><div class="card" id="adminUpdateCard" style="display:none"><h3>🚀 تحديث التطبيق لكل الموظفين</h3><p style="font-size:13px;color:#666">لما ترفع نسخة جديدة على Netlify، زود الرقم هنا ودوس نشر، كل الموظفين هيجيلهم بار التحديث</p><input id="newVerInput" placeholder="مثلا: 13" type="number"><button class="btn btn-o" onclick="publishUpdate()">🚀 انشر تحديث جديد للكل</button></div></div>
+<div id="page-tasks" class="page"><div class="card" id="addCard" style="display:none"><h3>➕ مهمة جديدة</h3><input id="taskText" placeholder="اكتب المهمة"><select id="emp"><option value="الكل">📢 الكل</option><option>اسلام</option><option>عبد الرحمن</option><option>اشرف</option><option>تامر</option></select><button class="btn btn-g" onclick="addTask()">+ إضافة</button></div><div class="card"><h3>📋 المهام</h3><div id="list"></div></div></div>
+<div id="page-ai" class="page"><div class="card" style="background:#7C3AED;color:#fff"><h3>🤖 نور</h3><p>اسألني: ايه اللي وصل النهاردة؟</p></div><div class="card"><button class="btn btn-light" onclick="askQ('ايه اللي وصل النهاردة؟')" style="margin-bottom:6px">📦 ايه اللي وصل النهاردة؟</button><button class="btn btn-light" onclick="askQ('مبيعات اليوم كام؟')" style="margin-bottom:6px">💰 مبيعات اليوم كام؟</button><button class="btn btn-light" onclick="askQ('اسعار البلح كام؟')" style="margin-bottom:6px">🌴 اسعار البلح كام؟</button><div id="aiBox"></div><div class="chat"><input id="aiInput" placeholder="اسأل نور..."><button class="btn btn-o" style="width:60px" onclick="sendAI()">➤</button></div></div></div>
+<div id="page-chat" class="page"><div class="card"><h3>💬 شات المحل</h3><div id="chatBox"></div><div class="chat"><input id="chatInput" placeholder="اكتب رسالة..."><button class="btn btn-o" style="width:60px" onclick="sendChat()">➤</button></div></div></div>
+<div id="page-stock" class="page"><div class="card" style="background:#00C853;color:#fff"><h3>📦 بضاعة وصلت</h3><input id="arrName" placeholder="📦 دوس هنا واختار الصنف" style="background:#fff;color:#111" onfocus="showItemList()" oninput="showItemList()" autocomplete="off"><div id="itemSuggest" class="suggest"></div><input id="arrQty" placeholder="🔢 الكمية" style="background:#fff;color:#111"><input id="arrSupplier" placeholder="🏭 المورد" style="background:#fff;color:#111"><input id="arrPrice" placeholder="💰 سعر الجملة" style="background:#fff;color:#111" inputmode="numeric"><div class="cam-row"><label class="cam-cam" style="background:#fff;color:#00A344">📷 صور بالكاميرا<input type="file" id="arrFileCam" accept="image/*" capture="environment" onchange="previewArrFile(this)" style="display:none"></label><label class="cam-gal" style="background:#fff;color:#FF6B00;border:2px dashed #FF6B00">🖼️ من المعرض<input type="file" id="arrFile" accept="image/*" onchange="previewArrFile(this)" style="display:none"></label></div><div id="arrFilePreview" style="text-align:center;margin-bottom:8px"></div><label class="switch" style="background:#fff;color:#111"><input type="checkbox" id="sendArrWA" checked> <span>📲 ابعت للموظفين على الواتساب؟</span></label><button class="btn" style="background:#fff;color:#00A344" onclick="addArr()">✅ تسجيل وصول + ابعت واتساب</button></div><div class="card"><h3>📦 وارد اليوم</h3><div id="arrList"></div></div></div>
+<div id="page-team" class="page"><div class="card"><h3>👥 الفريق</h3><div id="teamList"></div></div><div class="card"><h3>⏰ حضور</h3><div id="attTeam"></div><button class="btn btn-b" onclick="checkIn()">📍 أنا وصلت</button></div></div>
+<div id="page-notif" class="page"><div class="card" id="notifSendCard" style="display:none"><h3>📢 ابعت تنبيه لكل الموظفين</h3><input id="notifText" placeholder="اكتب التنبيه..."><button class="btn btn-o" onclick="sendNotif()">📢 ابعت للكل</button></div><div class="card"><h3>🔔 كل التنبيهات</h3><button class="btn btn-b" onclick="loadNotifs(true)" style="margin-bottom:10px">🔄 حدث التنبيهات دلوقتي</button><div id="notifList"></div><button class="btn btn-b" onclick="readAllNotif()">✅ علم الكل كمقروء</button></div></div>
+<div id="page-account" class="page"><div class="card"><h3>👤 حسابي</h3><div id="accBox"></div><p style="color:red;text-align:center;font-weight:900;cursor:pointer" onclick="logout()">🚪 خروج</p></div></div>
 </div>
-<div class="version">نسخة v12 • التجارية</div>
-
-<div class="grid">
-  <button class="green" onclick="show('orders')">➕<br>طلب جديد<small>بيع سريع</small></button>
-  <button onclick="show('stock')">📦<br>بضاعة وصلت<small>إضافة مخزون</small></button>
-  <button class="gold" onclick="show('prices')">💰<br>الأسعار<small>تعديل سعر</small></button>
-  <button onclick="show('alerts')">🔔<br>تنبيهات<small id="alertCount">0 تنبيه</small></button>
-</div>
-
-<div class="card" id="orders">
-  <h3>🛒 طلب جديد <a href="#" onclick="clearCart()">مسح الكل</a></h3>
-  <input id="search" placeholder="🔍 دور على صنف... رز، سكر، زيت" oninput="render()">
-  <div class="tabs" id="cats"></div>
-  <div id="list"></div>
-  <div style="display:flex;justify-content:space-between;font-weight:bold;margin:10px 0"><span>الإجمالي:</span><span id="total">0 ج</span></div>
-  <button class="btn" onclick="checkout()">✅ تأكيد الطلب وطباعة</button>
-</div>
-
-<div class="card hidden" id="stock">
-  <h3>📦 بضاعة وصلت</h3>
-  <input id="newName" placeholder="اسم الصنف - مثال: رز">
-  <input id="newPrice" type="number" placeholder="السعر">
-  <input id="newQty" type="number" placeholder="الكمية">
-  <button class="btn btn-gold" onclick="addProduct()">+ إضافة للمخزون</button>
-</div>
-
-<div class="card hidden" id="prices">
-  <h3>💰 الأسعار</h3>
-  <p style="color:#555;font-size:14px">دوس على أي صنف وغير سعره من هنا.</p>
-  <div id="priceList"></div>
-</div>
-
-<div class="card hidden" id="alerts">
-  <h3>🔔 تنبيهات المخزون</h3>
-  <div id="alertList"></div>
-</div>
-
-<div class="card">
-  <h3>📊 وارد اليوم</h3>
-  <div id="todayList"><p style="color:#777">لسه مفيش مبيعات النهاردة</p></div>
-</div>
-
-<div class="card">
-  <h3>⭐ أقسام سريعة</h3>
-  <div class="tabs">
-    <button>الأصناف 📦</button><button>نور AI 🤖</button><button>الشات 💬</button><button>المهام ✅</button><button>الموظفين 👨‍💼</button><button>الحسابات 💰</button>
-  </div>
-</div>
-
-<div class="nav">
-  <button class="active" onclick="show('orders')">🏠<br>الرئيسية</button>
-  <button onclick="show('orders')">🛒<br>الطلبات</button>
-  <button onclick="show('stock')">📦<br>المخزون</button>
-  <button onclick="show('alerts')">🔔<br>تنبيهات</button>
-  <button onclick="show('prices')">💰<br>الأسعار</button>
-  <button>👤<br>حسابي</button>
-</div>
-
+<div class="bottom" id="nav"><div onclick="showTab('home')" class="active"><i>🏠</i>الرئيسية</div><div onclick="showTab('orders')"><i>🛒</i>الطلبات</div><div onclick="showTab('stock')"><i>📦</i>المخزون</div><div onclick="showTab('notif')"><i>🔔</i>تنبيهات</div><div onclick="showTab('team')"><i>👥</i>الفريق</div><div onclick="showTab('account')"><i>👤</i>حسابي</div></div>
 <script>
-let products = JSON.parse(localStorage.getItem('tg_products')||'[]');
-if(products.length==0){
-  products=[
-    {name:'نسكافيه 50 جرام',price:45,qty:20,cat:'مشروبات'},
-    {name:'رز 5 كيلو',price:180,qty:15,cat:'بقالة'},
-    {name:'سكر 1 كيلو',price:32,qty:30,cat:'بقالة'},
-    {name:'زيت 1 لتر',price:95,qty:12,cat:'بقالة'},
-    {name:'مكرونة',price:28,qty:25,cat:'بقالة'},
-    {name:'شاي العروسة',price:60,qty:18,cat:'مشروبات'},
-  ];
-  localStorage.setItem('tg_products',JSON.stringify(products));
-}
-let cart={}; let activeCat='الكل'; let orders=JSON.parse(localStorage.getItem('tg_orders')||'[]');
-let cats=['الكل','بقالة','مشروبات','منظفات','ألبان'];
-function show(id){
-  ['orders','stock','prices','alerts'].forEach(x=>document.getElementById(x).classList.add('hidden'));
-  document.getElementById(id).classList.remove('hidden');
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-}
-function render(){
-  let q=(document.getElementById('search').value||'').toLowerCase();
-  document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c==activeCat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('');
-  let filtered=products.filter(p=>(activeCat=='الكل'||p.cat==activeCat)&&p.name.includes(q));
-  document.getElementById('list').innerHTML=filtered.map((p,i)=>{
-    let idx=products.indexOf(p);
-    return `<div class="item"><div><b>${p.name}</b><br><span>${p.price} ج • متاح: ${p.qty}</span></div><div class="qty"><button class="minus" onclick="changeQty(${idx},-1)">-</button><b>${cart[idx]||0}</b><button class="plus" onclick="changeQty(${idx},1)">+</button></div></div>`
-  }).join('')||'<p>مفيش أصناف</p>';
-  let total=Object.keys(cart).reduce((a,i)=>a+cart[i]*products[i].price,0);
-  document.getElementById('total').innerText=total+' ج';
-  let low=products.filter(p=>p.qty<=5);
-  document.getElementById('alertCount').innerText=low.length+' تنبيه';
-  document.getElementById('alertList').innerHTML=low.map(p=>`<div class="item"><b>⚠️ ${p.name}</b><span>باقي ${p.qty} بس!</span></div>`).join('')||'<p>المخزون تمام ✅</p>';
-  document.getElementById('priceList').innerHTML=products.map((p,i)=>`<div class="item"><b>${p.name}</b><span>${p.price} ج <button onclick="editPrice(${i})" style="border:none;background:#d4af37;padding:5px 10px;border-radius:8px;font-weight:bold;cursor:pointer">تعديل</button></span></div>`).join('');
-  let todayTotal=orders.reduce((a,o)=>a+o.total,0);
-  document.getElementById('todayTotal').innerText=todayTotal+' ج';
-  document.getElementById('todayList').innerHTML=orders.slice(-5).reverse().map(o=>`<div class="item"><b>${o.items}</b><span>${o.total} ج</span></div>`).join('')||'<p style="color:#777">لسه مفيش مبيعات النهاردة</p>';
-}
-function setCat(c){activeCat=c;render()}
-function changeQty(i,d){cart[i]=Math.max(0,(cart[i]||0)+d);if(cart[i]==0)delete cart[i];render()}
-function clearCart(){cart={};render()}
-function checkout(){
-  let total=Object.keys(cart).reduce((a,i)=>a+cart[i]*products[i].price,0);
-  if(total==0) return alert('ضيف صنف الأول');
-  let items=Object.keys(cart).map(i=>products[i].name+' x'+cart[i]).join(' - ');
-  orders.push({items,total});localStorage.setItem('tg_orders',JSON.stringify(orders));
-  Object.keys(cart).forEach(i=>products[i].qty-=cart[i]);
-  localStorage.setItem('tg_products',JSON.stringify(products));cart={};render();alert('تم ✅ الطلب: '+total+' ج');
-}
-function addProduct(){
-  let n=document.getElementById('newName').value.trim(),pr=+document.getElementById('newPrice').value,q=+document.getElementById('newQty').value;
-  if(!n) return alert('اكتب اسم الصنف');
-  products.push({name:n,price:pr||0,qty:q||0,cat:'بقالة'});localStorage.setItem('tg_products',JSON.stringify(products));render();alert('اتضاف ✅');show('orders');
-}
-function editPrice(i){let np=prompt('السعر الجديد لـ '+products[i].name,products[i].price);if(np){products[i].price=+np;localStorage.setItem('tg_products',JSON.stringify(products));render()}}
-document.getElementById('today').innerText=new Date().toLocaleDateString('ar-EG');
-render();
-</script>
-</body>
-</html>
+var APP_VER=12;
+var DB="https://noureldeen-b5048-default-rtdb.firebaseio.com";
+var users={"01206339004":{name:"ميدو",pin:"1111"},"01020309457":{name:"اسلام",pin:"2222"},"01282740645":{name:"عبد الرحمن",pin:"3333"},"01228720751":{name:"اشرف",pin:"4444"},"01110856636":{name:"تامر",pin:"5555"}};
+var ALL_STAFF=["201206339004","201020309457","201282740645","201228720751","201110856636"];
+function fixNum(s){s=String(s||"");var ar="٠١٢٣٤٥٦٧٨٩",en="0123456789";for(var i=0;i<10;i++){s=s.split(ar[i]).join(en[i]);}return s.replace(/[^0-9]/g,"");}
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+var defaultItems=[{name:"نسكافيه 50 جرام",price:0},{name:"ماكستيلا بيضاء 1ك",price:0},{name:"حلاوة الرشيدي 1/2 او 1ك",price:0},{name:"رودس رومي 1/2",price:0},{name:"رودس اسطنبولي 1/2",price:0},{name:"رودس قشطة 1/2",price:0},{name:"رودس اسطنبولي 1/4",price:0},{name:"فيرن صفيح 1400",price:0},{name:"حلاوة الرشيدي اسبريت شيكولاته",price:0},{name:"روابي قشطة 1.5",price:0},{name:"روابي فلاحي 1.5",price:0},{name:"كريستال عباد 2.2",price:0},{name:"قليه 3 لتر",price:0},{name:"سردين حار",price:0},{name:"عبور لاند 1/2",price:0},{name:"دبل كريم بدون شرش",price:0},{name:"ترمس مر",price:0},{name:"فيرن قوالب",price:0},{name:"طرد رومي من الرصيد",price:0},{name:"سمنة كريستال 1.5 قشطة",price:0}];
+var items=load("nour_items",defaultItems);var staff=load("nour_staff",ALL_STAFF.slice());ALL_STAFF.forEach(function(n){if(staff.indexOf(n)===-1)staff.push(n);});
+var qtys=items.map(function(){return 0});var tasks=load("tasks",[]),chats=load("chats",[{from:"ميدو",text:"صباح الخير 💪"}]),points=load("points",{"ميدو":0,"اسلام":0,"عبد الرحمن":0,"اشرف":0,"تامر":0}),attendance=load("att",{}),orders=load("orders",[]),arrivals=load("arr",[]),aiChats=[{from:"ai",text:"أهلا بيك 👋"}];
+var me=localStorage.getItem("me")||"",myPhone=localStorage.getItem("myPhone")||"";var customers=load("nour_customers",[]);var notifs=load("nour_notifs",[]);var lastNotifSeen=Number(localStorage.getItem("lastNotifSeen")||0);var orderImg="";var arrImg="";var editIndex=-1;var PAGES=["home","price","orders","items","tasks","ai","chat","stock","team","notif","account"];
+function save(){try{localStorage.setItem("tasks",JSON.stringify(tasks));localStorage.setItem("chats",JSON.stringify(chats));localStorage.setItem("points",JSON.stringify(points));localStorage.setItem("att",JSON.stringify(attendance));localStorage.setItem("orders",JSON.stringify(orders));localStorage.setItem("ar
